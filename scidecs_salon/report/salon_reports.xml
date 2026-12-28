@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_bill" model="ir.actions.report">
+        <field name="name">Bill</field><field name="model">salon.bill</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_salon.bill_document</field>
+        <field name="binding_model_id" ref="model_salon_bill"/>
+    </record>
+    <record id="report_gift_card" model="ir.actions.report">
+        <field name="name">Gift Card</field><field name="model">salon.gift.card</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_salon.gift_card_document</field>
+        <field name="binding_model_id" ref="model_salon_gift_card"/>
+    </record>
+    <record id="report_statement" model="ir.actions.report">
+        <field name="name">Pay Statement</field><field name="model">salon.pay.statement</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_salon.statement_document</field>
+        <field name="binding_model_id" ref="model_salon_pay_statement"/>
+    </record>
+
+    <template id="bill_document">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+            <div class="page">
+                <h2>Bill <span t-field="o.name"/></h2>
+                <p>Client: <b t-field="o.client_id"/><t t-if="o.partner_id != o.client_id.partner_id"><br/>Bill to: <span t-field="o.partner_id"/></t><br/>
+                    <span t-field="o.branch_id"/>, <span t-out="o.branch_id._local(o.visit_at)" t-options="{'widget': 'date'}"/></p>
+                <table class="table table-sm">
+                    <thead><tr><th>Description</th><th>By</th><th class="text-end">Qty</th><th class="text-end">Normal Price</th><th class="text-end">Price</th><th class="text-end">Amount</th></tr></thead>
+                    <tbody><tr t-foreach="o.line_ids" t-as="line">
+                        <td><span t-field="line.name"/><t t-if="line.package_line_id"><br/><small>From package <span t-field="line.package_line_id.client_package_id.name"/></small></t></td><td><span t-field="line.staff_id"/></td>
+                        <td class="text-end"><span t-field="line.quantity"/></td><td class="text-end"><span t-field="line.price_unit"/></td>
+                        <td class="text-end"><span t-out="line.net_unit" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td><td class="text-end"><span t-field="line.price_total"/></td></tr></tbody>
+                </table>
+                <table class="table table-sm w-50 ms-auto">
+                    <tr t-if="o.amount_off"><td>You saved<t t-if="o.discount_note"> (<span t-field="o.discount_note"/>)</t></td><td class="text-end"><span t-field="o.amount_off"/></td></tr>
+                    <tr t-if="o.bonus_applied"><td>Bonus credit used</td><td class="text-end"><span t-field="o.bonus_applied"/></td></tr>
+                    <tr><td>Before tax</td><td class="text-end"><span t-field="o.amount_untaxed"/></td></tr><tr><td>Tax</td><td class="text-end"><span t-field="o.amount_tax"/></td></tr>
+                    <tr><td><b>Total</b></td><td class="text-end"><b t-field="o.amount_total"/></td></tr>
+                    <tr t-if="o.paid_use"><td>Paid from credit</td><td class="text-end"><span t-field="o.paid_use"/></td></tr>
+                    <tr t-if="o.amount_paid"><td>Paid</td><td class="text-end"><span t-field="o.amount_paid"/></td></tr>
+                    <tr><td><b>To pay</b></td><td class="text-end"><b t-field="o.balance"/></td></tr>
+                </table>
+                <p>Credit left: <span t-field="o.client_id.credit_total"/></p>
+                <p class="text-muted">This is a summary, not a tax invoice.<t t-if="o.invoice_id"> Invoice: <span t-field="o.invoice_id.name"/></t></p>
+            </div>
+        </t></t></t>
+    </template>
+
+    <template id="gift_card_document">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+            <div class="page text-center border rounded p-5">
+                <h2>Gift Card</h2>
+                <h1 t-field="o.amount"/>
+                <p t-if="o.recipient">For <b t-field="o.recipient"/></p>
+                <p t-if="o.message"><span t-field="o.message"/></p>
+                <h3 t-field="o.name"/>
+                <p class="text-muted">Bring this code on your next visit to <span t-field="o.company_id"/>. The amount is added to your credit.</p>
+            </div>
+        </t></t></t>
+    </template>
+
+    <template id="statement_document">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+            <div class="page">
+                <h2>Pay Statement</h2>
+                <p><b t-field="o.staff_id"/><br/><span t-field="o.date_from"/> - <span t-field="o.date_to"/></p>
+                <table class="table table-sm">
+                    <tbody><tr t-foreach="o.line_ids" t-as="line"><td><span t-field="line.name"/></td><td class="text-end"><span t-field="line.amount"/></td></tr></tbody>
+                    <tfoot><tr><td><b>Earned</b></td><td class="text-end"><b t-field="o.earned"/></td></tr>
+                        <tr t-if="o.advances"><td>Already paid as advance</td><td class="text-end"><span t-field="o.advances"/></td></tr>
+                        <tr><td><b>To pay</b></td><td class="text-end"><b t-field="o.to_pay"/></td></tr></tfoot>
+                </table>
+                <t t-if="o.commission_ids"><h4>Commission in Detail</h4>
+                    <table class="table table-sm"><thead><tr><th>Date</th><th>For</th><th class="text-end">Sales</th><th class="text-end">Rate</th><th class="text-end">Earned</th></tr></thead>
+                        <tbody><tr t-foreach="o.commission_ids.sorted('date')" t-as="c"><td><span t-field="c.date"/></td><td><span t-field="c.name"/></td><td class="text-end"><span t-field="c.sales"/></td><td class="text-end"><span t-field="c.rate"/></td><td class="text-end"><span t-field="c.amount"/></td></tr></tbody></table></t>
+                <p class="text-muted">Salary deductions such as provident fund or income tax are not worked out here.</p>
+            </div>
+        </t></t></t>
+    </template>
+</odoo>
