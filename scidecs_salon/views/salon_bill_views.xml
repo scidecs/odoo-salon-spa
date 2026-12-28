@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_salon_bill_list" model="ir.ui.view">
+        <field name="name">salon.bill.list</field>
+        <field name="model">salon.bill</field>
+        <field name="arch" type="xml">
+<tree><field name="name"/><field name="visit_at"/><field name="client_id"/><field name="discount_note" optional="hide"/><field name="amount_total" sum="Total"/><field name="amount_paid" sum="Paid" optional="show"/><field name="balance" sum="To Pay" decoration-danger="balance &gt; 0"/><field name="invoice_id" optional="hide"/><field name="branch_id" optional="hide"/><field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_bill_form" model="ir.ui.view">
+        <field name="name">salon.bill.form</field>
+        <field name="model">salon.bill</field>
+        <field name="arch" type="xml">
+<form><field name="invoice_id" invisible="1"/>
+    <header>
+        <button name="action_pay" string="Take Payment" type="object" class="btn-primary" invisible="state == 'cancelled' or not id or balance &lt;= 0"/>
+        <button name="action_finish" string="Finish" type="object" class="btn-primary" invisible="state != 'draft' or not id or not line_ids or balance &gt; 0"/>
+        <button name="action_finish" string="Finish, Pay Later" type="object" invisible="state != 'draft' or not id or not line_ids or balance &lt;= 0" confirm="Finish this bill with an amount still to pay?"/>
+        <button name="action_use_credit" string="Use Credit" type="object" invisible="state != 'draft' or not id or (not credit_paid and not credit_bonus)"/>
+        <button name="action_no_credit" string="Without Credit" type="object" invisible="state != 'draft' or (not bonus_use and not paid_use)"/>
+        <button name="action_enter_code" string="Offer Code" type="object" invisible="state != 'draft' or not id or code_offer_id"/>
+        <button name="action_remove_code" string="Remove Code" type="object" invisible="state != 'draft' or not code_offer_id"/>
+        <button name="action_pay" string="Give Money Back" type="object" invisible="balance &gt;= 0"/>
+        <button name="action_print" string="Print" type="object" invisible="not id"/>
+        <button name="action_reopen" string="Reopen" type="object" invisible="state == 'draft'" groups="scidecs_salon.group_salon_manager" confirm="Put the credit, sessions, commission and products back and open the bill again?"/>
+        <button name="action_cancel" string="Cancel Bill" type="object" invisible="state != 'draft' or not id" confirm="Cancel this bill?"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+    </header>
+    <sheet>
+    <field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="credit_paid" invisible="1"/><field name="credit_bonus" invisible="1"/>
+    <div class="oe_button_box" name="button_box"><button name="action_view_invoice" type="object" class="oe_stat_button" invisible="not invoice_id"><div class="o_stat_info"><span class="o_stat_text">Invoice</span></div></button></div>
+    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+    <group>
+        <group><field name="client_id" readonly="state != 'draft'"/><field name="partner_id" readonly="state != 'draft'"/><field name="booking_id" invisible="not booking_id"/></group>
+        <group><field name="visit_at" readonly="state != 'draft'"/><field name="branch_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="discount_note" invisible="not discount_note"/><field name="code_offer_id" invisible="not code_offer_id"/><field name="no_offer" readonly="state != 'draft'" invisible="code_offer_id"/></group>
+    </group>
+    <notebook>
+        <page string="Services and Products" name="lines">
+            <field name="line_ids" readonly="state != 'draft'">
+                <tree><control><create name="add_service" string="Add a service"/><create name="add_product" string="Add a product" context="{'default_kind': 'product'}"/><create name="add_package" string="Add a package" context="{'default_kind': 'package'}"/><create name="add_membership" string="Add a membership" context="{'default_kind': 'membership'}"/><create name="add_tip" string="Add a tip" context="{'default_kind': 'tip'}"/></control>
+                    <field name="sequence" widget="handle"/><field name="kind"/><field name="name"/><field name="staff_id"/><field name="quantity"/><field name="price_unit"/><field name="discount" optional="show"/><field name="package_line_id" optional="show"/><field name="tax_ids" widget="many2many_tags" optional="show"/><field name="price_total" string="Amount"/><field name="currency_id" column_invisible="1"/></tree>
+                <form><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="package_choice_ids" invisible="1"/>
+                    <group>
+                        <group><field name="kind" readonly="booking_line_id or kind == 'fee'"/><field name="booking_line_id" invisible="1"/>
+                            <field name="service_id" invisible="kind != 'service'" required="kind == 'service'" options="{'no_create': True}"/><field name="product_id" invisible="kind != 'product'" required="kind == 'product'" options="{'no_create': True}"/>
+                            <field name="package_id" invisible="kind != 'package'" required="kind == 'package'" options="{'no_create': True}"/><field name="plan_id" invisible="kind != 'membership'" required="kind == 'membership'" options="{'no_create': True}"/>
+                            <field name="package_line_id" invisible="kind != 'service' or (not package_choice_ids and not package_line_id)" domain="[('id', 'in', package_choice_ids)]" options="{'no_create': True}"/><field name="name"/></group>
+                        <group><field name="quantity" invisible="kind in ('tip', 'fee')"/><field name="price_unit" string="Price"/><field name="discount" invisible="kind in ('tip', 'fee') or package_line_id"/><field name="tax_ids" widget="many2many_tags" options="{'no_create': True}" invisible="kind == 'tip'"/></group>
+                        <group string="Who" invisible="kind == 'fee'"><field name="staff_id" options="{'no_create': True}"/><field name="staff2_id" invisible="kind != 'service'" options="{'no_create': True}"/><field name="first_share" invisible="not staff2_id"/></group>
+                        <group string="Selling" invisible="kind not in ('service', 'product')"><field name="upsell"/><field name="sold_by_id" invisible="not upsell" options="{'no_create': True}"/></group>
+                    </group></sheet></form>
+            </field>
+            <group><group><field name="bonus_use" invisible="not credit_bonus and not bonus_use" readonly="state != 'draft'"/><field name="paid_use" invisible="not credit_paid and not paid_use" readonly="state != 'draft'"/></group>
+            <group class="oe_subtotal_footer"><field name="amount_before" invisible="not amount_off and not bonus_applied"/><field name="amount_off" invisible="not amount_off"/><field name="bonus_applied" invisible="not bonus_applied"/>
+                <field name="amount_untaxed"/><field name="amount_tax"/><field name="amount_total" class="oe_subtotal_footer_separator"/><field name="amount_paid" invisible="not amount_paid"/><field name="balance" class="fw-bold"/></group></group>
+        </page>
+        <page string="Payments" name="payments"><field name="payment_ids"><tree><field name="date"/><field name="name"/><field name="journal_id"/><field name="payment_type"/><field name="amount"/><field name="state" string="Status"/><field name="currency_id" column_invisible="1"/></tree></field></page>
+        <page string="Credit Used" name="credit" invisible="not credit_use_ids"><field name="credit_use_ids"><tree><field name="credit_id"/><field name="kind"/><field name="amount"/><field name="currency_id" column_invisible="1"/></tree></field></page>
+        <page string="Commission" name="commission" groups="scidecs_salon.group_salon_manager" invisible="state != 'done'"><field name="commission_ids" readonly="1"><tree><field name="staff_id"/><field name="kind"/><field name="name"/><field name="sales"/><field name="base"/><field name="rate"/><field name="amount" sum="Total"/><field name="currency_id" column_invisible="1"/></tree></field></page>
+    </notebook>
+    </sheet><div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div></form>
+        </field>
+    </record>
+    <record id="view_salon_bill_search" model="ir.ui.view">
+        <field name="name">salon.bill.search</field>
+        <field name="model">salon.bill</field>
+        <field name="arch" type="xml">
+<search><field name="name"/><field name="client_id"/><field name="booking_id"/><field name="invoice_id"/>
+    <filter name="open" string="Open" domain="[('state', '=', 'draft')]"/><filter name="due" string="To Pay" domain="[('balance', '&gt;', 0), ('state', '=', 'done')]"/><filter name="back" string="Money to Give Back" domain="[('balance', '&lt;', 0)]"/>
+    <filter name="today" string="Today" domain="[('visit_at', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/><group><filter name="by_day" string="Day" context="{'group_by': 'visit_at:day'}"/><filter name="by_client" string="Client" context="{'group_by': 'client_id'}"/><filter name="by_offer" string="Offer" context="{'group_by': 'offer_id'}"/><filter name="by_branch" string="Branch" context="{'group_by': 'branch_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="view_salon_bill_pivot" model="ir.ui.view">
+        <field name="name">salon.bill.pivot</field>
+        <field name="model">salon.bill</field>
+        <field name="arch" type="xml">
+<pivot><field name="visit_at" interval="month" type="row"/><field name="branch_id" type="col"/><field name="amount_total" type="measure"/><field name="amount_off" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="action_salon_bill" model="ir.actions.act_window">
+        <field name="name">Bills</field><field name="res_model">salon.bill</field><field name="view_mode">tree,form,pivot</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No bills yet</p><p>Press Bill on a booking, or start one here for a client who just walks in.</p></field>
+    </record>
+    <record id="view_salon_bill_line_pivot" model="ir.ui.view">
+        <field name="name">salon.bill.line.pivot</field>
+        <field name="model">salon.bill.line</field>
+        <field name="arch" type="xml">
+<pivot><field name="staff_id" type="row"/><field name="kind" type="col"/><field name="price_subtotal" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="view_salon_bill_line_graph" model="ir.ui.view">
+        <field name="name">salon.bill.line.graph</field>
+        <field name="model">salon.bill.line</field>
+        <field name="arch" type="xml">
+<graph type="bar"><field name="date" interval="day"/><field name="kind"/><field name="price_subtotal" type="measure"/></graph>
+        </field>
+    </record>
+    <record id="view_salon_bill_line_list" model="ir.ui.view">
+        <field name="name">salon.bill.line.list</field>
+        <field name="model">salon.bill.line</field>
+        <field name="arch" type="xml">
+<tree create="false" edit="false"><field name="date"/><field name="bill_id"/><field name="client_id"/><field name="kind"/><field name="name"/><field name="staff_id"/><field name="quantity" sum="Total"/><field name="price_subtotal" sum="Total"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_bill_line_search" model="ir.ui.view">
+        <field name="name">salon.bill.line.search</field>
+        <field name="model">salon.bill.line</field>
+        <field name="arch" type="xml">
+<search><field name="client_id"/><field name="staff_id"/><field name="service_id"/><field name="product_id"/><filter name="upsell" string="Upsell" domain="[('upsell', '=', True)]"/><filter name="month" string="Date" date="date"/><group><filter name="by_staff" string="Staff" context="{'group_by': 'staff_id'}"/><filter name="by_category" string="Category" context="{'group_by': 'category_id'}"/><filter name="by_service" string="Service" context="{'group_by': 'service_id'}"/><filter name="by_month" string="Month" context="{'group_by': 'date:month'}"/><filter name="by_branch" string="Branch" context="{'group_by': 'branch_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_salon_bill_line" model="ir.actions.act_window">
+        <field name="name">Sales</field><field name="res_model">salon.bill.line</field><field name="view_mode">graph,pivot,tree</field>
+        <field name="domain">[('bill_state', '=', 'done')]</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No sales yet</p><p>Finished bills are counted here.</p></field>
+    </record>
+</odoo>

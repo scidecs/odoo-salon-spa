@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_salon_branch_list" model="ir.ui.view">
+        <field name="name">salon.branch.list</field>
+        <field name="model">salon.branch</field>
+        <field name="arch" type="xml">
+<tree><field name="sequence" widget="handle"/><field name="name"/><field name="phone"/><field name="open_from" widget="float_time"/><field name="open_to" widget="float_time"/><field name="tz" optional="hide"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_branch_form" model="ir.ui.view">
+        <field name="name">salon.branch.form</field>
+        <field name="model">salon.branch</field>
+        <field name="arch" type="xml">
+<form><sheet>
+    <field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="active" invisible="1"/>
+    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+    <div class="oe_title"><h1><field name="name" placeholder="Branch name"/></h1></div>
+    <group>
+        <group string="Hours">
+            <label for="open_from" string="Open"/><div><field name="open_from" widget="float_time" class="oe_inline"/> to <field name="open_to" widget="float_time" class="oe_inline"/></div>
+            <field name="open_mon"/><field name="open_tue"/><field name="open_wed"/><field name="open_thu"/><field name="open_fri"/><field name="open_sat"/><field name="open_sun"/>
+        </group>
+        <group string="Place">
+            <field name="phone"/><field name="tz"/><field name="slot_minutes"/><field name="location_id" options="{'no_create': True}" placeholder="Main warehouse"/>
+            <field name="company_id" groups="base.group_multi_company"/>
+        </group>
+    </group>
+    <notebook>
+        <page string="Chairs and Rooms" name="rooms"><field name="room_ids"><tree editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="kind"/><field name="places"/></tree></field></page>
+        <page string="House Rules" name="rules"><group>
+            <group string="Discounts and Cancellations"><field name="discount_limit"/><field name="cancel_hours"/><field name="fee_percent"/><field name="fee_tax_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="remind_email"/></group>
+            <group string="Loyalty"><field name="cashback_percent"/><field name="cashback_days" invisible="not cashback_percent"/><field name="referral_bonus"/><field name="referral_days" invisible="not referral_bonus"/><field name="lapsed_days"/></group>
+        </group></page>
+        <page string="Staff Pay" name="pay"><group><field name="pay_account_id" options="{'no_create': True}"/><field name="pay_journal_id" options="{'no_create': True}" placeholder="First miscellaneous journal"/></group>
+            <p class="text-muted">A confirmed pay statement books the earnings on the staff cost account and as an amount owed to the person.</p></page>
+    </notebook>
+</sheet></form>
+        </field>
+    </record>
+    <record id="action_salon_branch" model="ir.actions.act_window">
+        <field name="name">Branches</field><field name="res_model">salon.branch</field><field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your first branch</p><p>Each branch has its own hours, chairs, stock and rules.</p></field>
+    </record>
+    <record id="view_salon_grade_list" model="ir.ui.view">
+        <field name="name">salon.grade.list</field>
+        <field name="model">salon.grade</field>
+        <field name="arch" type="xml">
+<tree editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="action_salon_grade" model="ir.actions.act_window">
+        <field name="name">Grades</field><field name="res_model">salon.grade</field><field name="view_mode">tree</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a grade, such as Junior, Senior or Master</p><p>A service can have its own price and duration for each grade.</p></field>
+    </record>
+    <record id="view_salon_skill_list" model="ir.ui.view">
+        <field name="name">salon.skill.list</field>
+        <field name="model">salon.skill</field>
+        <field name="arch" type="xml">
+<tree editable="bottom"><field name="name"/><field name="color" widget="color_picker"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="action_salon_skill" model="ir.actions.act_window">
+        <field name="name">Skills</field><field name="res_model">salon.skill</field><field name="view_mode">tree</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a skill, such as Colouring or Deep Tissue</p><p>Services that need a skill can only be booked with people who have it.</p></field>
+    </record>
+    <record id="view_salon_service_category_list" model="ir.ui.view">
+        <field name="name">salon.service.category.list</field>
+        <field name="model">salon.service.category</field>
+        <field name="arch" type="xml">
+<tree editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="kind"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="action_salon_service_category" model="ir.actions.act_window">
+        <field name="name">Service Categories</field><field name="res_model">salon.service.category</field><field name="view_mode">tree</field>
+    </record>
+    <record id="view_salon_tag_list" model="ir.ui.view">
+        <field name="name">salon.tag.list</field>
+        <field name="model">salon.tag</field>
+        <field name="arch" type="xml">
+<tree editable="bottom"><field name="name"/><field name="color" widget="color_picker"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="action_salon_tag" model="ir.actions.act_window">
+        <field name="name">Client Tags</field><field name="res_model">salon.tag</field><field name="view_mode">tree</field>
+    </record>
+</odoo>

@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_salon_branch_company" model="ir.rule">
+        <field name="name">salon.branch: own companies</field>
+        <field name="model_id" ref="model_salon_branch"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_room_company" model="ir.rule">
+        <field name="name">salon.room: own companies</field>
+        <field name="model_id" ref="model_salon_room"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_grade_company" model="ir.rule">
+        <field name="name">salon.grade: own companies</field>
+        <field name="model_id" ref="model_salon_grade"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_skill_company" model="ir.rule">
+        <field name="name">salon.skill: own companies</field>
+        <field name="model_id" ref="model_salon_skill"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_staff_company" model="ir.rule">
+        <field name="name">salon.staff: own companies</field>
+        <field name="model_id" ref="model_salon_staff"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_shift_company" model="ir.rule">
+        <field name="name">salon.shift: own companies</field>
+        <field name="model_id" ref="model_salon_shift"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_time_off_company" model="ir.rule">
+        <field name="name">salon.time.off: own companies</field>
+        <field name="model_id" ref="model_salon_time_off"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_time_off_own" model="ir.rule">
+        <field name="name">salon.time.off: own work</field>
+        <field name="model_id" ref="model_salon_time_off"/>
+        <field name="domain_force">[('staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_time_off_all" model="ir.rule">
+        <field name="name">salon.time.off: all</field>
+        <field name="model_id" ref="model_salon_time_off"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_reception'))]"/>
+    </record>
+    <record id="rule_salon_service_category_company" model="ir.rule">
+        <field name="name">salon.service.category: own companies</field>
+        <field name="model_id" ref="model_salon_service_category"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_service_company" model="ir.rule">
+        <field name="name">salon.service: own companies</field>
+        <field name="model_id" ref="model_salon_service"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_service_grade_company" model="ir.rule">
+        <field name="name">salon.service.grade: own companies</field>
+        <field name="model_id" ref="model_salon_service_grade"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_service_material_company" model="ir.rule">
+        <field name="name">salon.service.material: own companies</field>
+        <field name="model_id" ref="model_salon_service_material"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_tag_company" model="ir.rule">
+        <field name="name">salon.tag: own companies</field>
+        <field name="model_id" ref="model_salon_tag"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_family_company" model="ir.rule">
+        <field name="name">salon.family: own companies</field>
+        <field name="model_id" ref="model_salon_family"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_client_company" model="ir.rule">
+        <field name="name">salon.client: own companies</field>
+        <field name="model_id" ref="model_salon_client"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_client_own" model="ir.rule">
+        <field name="name">salon.client: own work</field>
+        <field name="model_id" ref="model_salon_client"/>
+        <field name="domain_force">['|', ('line_ids.staff_id.user_id', '=', user.id), ('line_ids.staff2_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_client_all" model="ir.rule">
+        <field name="name">salon.client: all</field>
+        <field name="model_id" ref="model_salon_client"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_reception'))]"/>
+    </record>
+    <record id="rule_salon_formula_company" model="ir.rule">
+        <field name="name">salon.formula: own companies</field>
+        <field name="model_id" ref="model_salon_formula"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_formula_own" model="ir.rule">
+        <field name="name">salon.formula: own work</field>
+        <field name="model_id" ref="model_salon_formula"/>
+        <field name="domain_force">['|', ('client_id.line_ids.staff_id.user_id', '=', user.id), ('client_id.line_ids.staff2_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_formula_all" model="ir.rule">
+        <field name="name">salon.formula: all</field>
+        <field name="model_id" ref="model_salon_formula"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_reception'))]"/>
+    </record>
+    <record id="rule_salon_patch_test_company" model="ir.rule">
+        <field name="name">salon.patch.test: own companies</field>
+        <field name="model_id" ref="model_salon_patch_test"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_patch_test_own" model="ir.rule">
+        <field name="name">salon.patch.test: own work</field>
+        <field name="model_id" ref="model_salon_patch_test"/>
+        <field name="domain_force">['|', ('client_id.line_ids.staff_id.user_id', '=', user.id), ('client_id.line_ids.staff2_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_patch_test_all" model="ir.rule">
+        <field name="name">salon.patch.test: all</field>
+        <field name="model_id" ref="model_salon_patch_test"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_reception'))]"/>
+    </record>
+    <record id="rule_salon_topup_plan_company" model="ir.rule">
+        <field name="name">salon.topup.plan: own companies</field>
+        <field name="model_id" ref="model_salon_topup_plan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_credit_company" model="ir.rule">
+        <field name="name">salon.credit: own companies</field>
+        <field name="model_id" ref="model_salon_credit"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_credit_use_company" model="ir.rule">
+        <field name="name">salon.credit.use: own companies</field>
+        <field name="model_id" ref="model_salon_credit_use"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_gift_card_company" model="ir.rule">
+        <field name="name">salon.gift.card: own companies</field>
+        <field name="model_id" ref="model_salon_gift_card"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_package_company" model="ir.rule">
+        <field name="name">salon.package: own companies</field>
+        <field name="model_id" ref="model_salon_package"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_package_line_company" model="ir.rule">
+        <field name="name">salon.package.line: own companies</field>
+        <field name="model_id" ref="model_salon_package_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_client_package_company" model="ir.rule">
+        <field name="name">salon.client.package: own companies</field>
+        <field name="model_id" ref="model_salon_client_package"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_client_package_line_company" model="ir.rule">
+        <field name="name">salon.client.package.line: own companies</field>
+        <field name="model_id" ref="model_salon_client_package_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_membership_plan_company" model="ir.rule">
+        <field name="name">salon.membership.plan: own companies</field>
+        <field name="model_id" ref="model_salon_membership_plan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_membership_company" model="ir.rule">
+        <field name="name">salon.membership: own companies</field>
+        <field name="model_id" ref="model_salon_membership"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_offer_company" model="ir.rule">
+        <field name="name">salon.offer: own companies</field>
+        <field name="model_id" ref="model_salon_offer"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_booking_company" model="ir.rule">
+        <field name="name">salon.booking: own companies</field>
+        <field name="model_id" ref="model_salon_booking"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_booking_own" model="ir.rule">
+        <field name="name">salon.booking: own work</field>
+        <field name="model_id" ref="model_salon_booking"/>
+        <field name="domain_force">['|', ('line_ids.staff_id.user_id', '=', user.id), ('line_ids.staff2_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_booking_all" model="ir.rule">
+        <field name="name">salon.booking: all</field>
+        <field name="model_id" ref="model_salon_booking"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_reception'))]"/>
+    </record>
+    <record id="rule_salon_booking_line_company" model="ir.rule">
+        <field name="name">salon.booking.line: own companies</field>
+        <field name="model_id" ref="model_salon_booking_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_booking_line_own" model="ir.rule">
+        <field name="name">salon.booking.line: own work</field>
+        <field name="model_id" ref="model_salon_booking_line"/>
+        <field name="domain_force">['|', ('staff_id.user_id', '=', user.id), ('staff2_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_booking_line_all" model="ir.rule">
+        <field name="name">salon.booking.line: all</field>
+        <field name="model_id" ref="model_salon_booking_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_reception'))]"/>
+    </record>
+    <record id="rule_salon_booking_material_company" model="ir.rule">
+        <field name="name">salon.booking.material: own companies</field>
+        <field name="model_id" ref="model_salon_booking_material"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_booking_material_own" model="ir.rule">
+        <field name="name">salon.booking.material: own work</field>
+        <field name="model_id" ref="model_salon_booking_material"/>
+        <field name="domain_force">['|', ('line_id.staff_id.user_id', '=', user.id), ('line_id.staff2_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_booking_material_all" model="ir.rule">
+        <field name="name">salon.booking.material: all</field>
+        <field name="model_id" ref="model_salon_booking_material"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_reception'))]"/>
+    </record>
+    <record id="rule_salon_waiting_company" model="ir.rule">
+        <field name="name">salon.waiting: own companies</field>
+        <field name="model_id" ref="model_salon_waiting"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_bill_company" model="ir.rule">
+        <field name="name">salon.bill: own companies</field>
+        <field name="model_id" ref="model_salon_bill"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_bill_line_company" model="ir.rule">
+        <field name="name">salon.bill.line: own companies</field>
+        <field name="model_id" ref="model_salon_bill_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_pay_plan_company" model="ir.rule">
+        <field name="name">salon.pay.plan: own companies</field>
+        <field name="model_id" ref="model_salon_pay_plan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_pay_rule_company" model="ir.rule">
+        <field name="name">salon.pay.rule: own companies</field>
+        <field name="model_id" ref="model_salon_pay_rule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_pay_slab_company" model="ir.rule">
+        <field name="name">salon.pay.slab: own companies</field>
+        <field name="model_id" ref="model_salon_pay_slab"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_commission_company" model="ir.rule">
+        <field name="name">salon.commission: own companies</field>
+        <field name="model_id" ref="model_salon_commission"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_commission_own" model="ir.rule">
+        <field name="name">salon.commission: own work</field>
+        <field name="model_id" ref="model_salon_commission"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_commission_all" model="ir.rule">
+        <field name="name">salon.commission: all</field>
+        <field name="model_id" ref="model_salon_commission"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_manager'))]"/>
+    </record>
+    <record id="rule_salon_target_company" model="ir.rule">
+        <field name="name">salon.target: own companies</field>
+        <field name="model_id" ref="model_salon_target"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_target_own" model="ir.rule">
+        <field name="name">salon.target: own work</field>
+        <field name="model_id" ref="model_salon_target"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_target_all" model="ir.rule">
+        <field name="name">salon.target: all</field>
+        <field name="model_id" ref="model_salon_target"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_manager'))]"/>
+    </record>
+    <record id="rule_salon_target_step_company" model="ir.rule">
+        <field name="name">salon.target.step: own companies</field>
+        <field name="model_id" ref="model_salon_target_step"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_target_step_own" model="ir.rule">
+        <field name="name">salon.target.step: own work</field>
+        <field name="model_id" ref="model_salon_target_step"/>
+        <field name="domain_force">[('target_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_target_step_all" model="ir.rule">
+        <field name="name">salon.target.step: all</field>
+        <field name="model_id" ref="model_salon_target_step"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_manager'))]"/>
+    </record>
+    <record id="rule_salon_pay_statement_company" model="ir.rule">
+        <field name="name">salon.pay.statement: own companies</field>
+        <field name="model_id" ref="model_salon_pay_statement"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_pay_statement_own" model="ir.rule">
+        <field name="name">salon.pay.statement: own work</field>
+        <field name="model_id" ref="model_salon_pay_statement"/>
+        <field name="domain_force">[('staff_id.user_id', '=', user.id), ('state', '!=', 'draft')]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_pay_statement_all" model="ir.rule">
+        <field name="name">salon.pay.statement: all</field>
+        <field name="model_id" ref="model_salon_pay_statement"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_manager'))]"/>
+    </record>
+    <record id="rule_salon_pay_statement_line_company" model="ir.rule">
+        <field name="name">salon.pay.statement.line: own companies</field>
+        <field name="model_id" ref="model_salon_pay_statement_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_pay_statement_line_own" model="ir.rule">
+        <field name="name">salon.pay.statement.line: own work</field>
+        <field name="model_id" ref="model_salon_pay_statement_line"/>
+        <field name="domain_force">[('statement_id.staff_id.user_id', '=', user.id), ('statement_id.state', '!=', 'draft')]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_pay_statement_line_all" model="ir.rule">
+        <field name="name">salon.pay.statement.line: all</field>
+        <field name="model_id" ref="model_salon_pay_statement_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_manager'))]"/>
+    </record>
+    <record id="rule_salon_advance_company" model="ir.rule">
+        <field name="name">salon.advance: own companies</field>
+        <field name="model_id" ref="model_salon_advance"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_salon_advance_own" model="ir.rule">
+        <field name="name">salon.advance: own work</field>
+        <field name="model_id" ref="model_salon_advance"/>
+        <field name="domain_force">[('staff_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_staff'))]"/>
+    </record>
+    <record id="rule_salon_advance_all" model="ir.rule">
+        <field name="name">salon.advance: all</field>
+        <field name="model_id" ref="model_salon_advance"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_manager'))]"/>
+    </record>
+    <record id="rule_account_move_salon_only" model="ir.rule">
+        <field name="name">account.move: salon bills only</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain_force">[('salon_bill_id', '!=', False)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_reception'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_account_move_line_salon_only" model="ir.rule">
+        <field name="name">account.move.line: salon bills only</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="domain_force">[('move_id.salon_bill_id', '!=', False)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_reception'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_account_payment_salon_only" model="ir.rule">
+        <field name="name">account.payment: salon bills only</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="domain_force">[('salon_bill_id', '!=', False)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_salon.group_salon_reception'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <!-- Odoo has no such rule of its own for payments: without it the reception rule above would also limit
+         accountants and administrators. Odoo does have them for account.move and account.move.line. -->
+    <record id="rule_account_payment_accounting_all" model="ir.rule">
+        <field name="name">account.payment: all for accounting roles</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

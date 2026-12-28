@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_salon_book_form" model="ir.ui.view">
+        <field name="name">salon.book.form</field>
+        <field name="model">salon.book</field>
+        <field name="arch" type="xml">
+<form><field name="company_id" invisible="1"/><field name="waiting_id" invisible="1"/><field name="start" invisible="1"/>
+    <group><group><field name="client_id" options="{'no_create': True}"/><field name="new_name" invisible="client_id"/><field name="new_phone" invisible="client_id or not new_name"/><field name="new_gender" invisible="client_id or not new_name"/><field name="service_ids" widget="many2many_tags" options="{'no_create': True}"/></group>
+    <group><field name="day"/><field name="staff_id" options="{'no_create': True}" placeholder="Anyone who can do it"/><field name="gender"/><field name="branch_id" options="{'no_create': True}"/><field name="source"/><field name="note"/></group></group>
+    <div class="alert alert-info" role="status" invisible="not info"><field name="info" readonly="1" nolabel="1"/></div>
+    <p class="text-muted" invisible="not service_ids or time_ids">No free time on this day. Try another day, anyone who can do it, or the waiting list.</p>
+    <field name="time_ids" readonly="1" invisible="not service_ids or not time_ids"><tree create="false" delete="false" limit="40"><field name="clock"/><field name="people"/><field name="price"/><field name="start" column_invisible="1"/><field name="currency_id" column_invisible="1"/><button name="action_book" string="Book" type="object" class="btn-primary"/></tree></field><footer><button name="action_book_first" string="Book First Free Time" type="object" class="btn-primary" invisible="not time_ids"/><button name="action_earlier" string="Day Before" type="object" class="btn-secondary"/><button name="action_later" string="Next Day" type="object" class="btn-secondary"/><button name="action_wait" string="Waiting List" type="object" class="btn-secondary" invisible="not service_ids"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+    <record id="action_salon_book" model="ir.actions.act_window">
+        <field name="name">New Booking</field><field name="res_model">salon.book</field><field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_salon_move_form" model="ir.ui.view">
+        <field name="name">salon.move.form</field>
+        <field name="model">salon.move</field>
+        <field name="arch" type="xml">
+<form><field name="booking_id" invisible="1"/><group><field name="start"/></group><footer><button name="action_move" string="Move" type="object" class="btn-primary"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+    <record id="view_salon_repeat_form" model="ir.ui.view">
+        <field name="name">salon.repeat.form</field>
+        <field name="model">salon.repeat</field>
+        <field name="arch" type="xml">
+<form><field name="booking_id" invisible="1"/><group><field name="every"/><field name="unit" widget="radio" options="{'horizontal': true}"/><field name="times"/></group><footer><button name="action_repeat" string="Repeat" type="object" class="btn-primary"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+    <record id="view_salon_payment_form" model="ir.ui.view">
+        <field name="name">salon.payment.form</field>
+        <field name="model">salon.payment</field>
+        <field name="arch" type="xml">
+<form><field name="bill_id" invisible="1"/><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="state" invisible="1"/><field name="refund" invisible="1"/>
+    <group><field name="balance"/></group>
+    <field name="line_ids"><tree editable="bottom"><field name="journal_id" options="{'no_create': True, 'no_open': True}"/><field name="amount" sum="Total"/><field name="reference"/><field name="company_id" column_invisible="1"/><field name="currency_id" column_invisible="1"/></tree></field>
+    <group><field name="left"/></group><footer><button name="action_pay_finish" string="Pay and Finish" type="object" class="btn-primary" invisible="state != 'draft' or refund"/><button name="action_pay" string="Only Record Payment" type="object" class="btn-secondary" invisible="refund"/><button name="action_pay" string="Give Back" type="object" class="btn-primary" invisible="not refund"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+    <record id="view_salon_topup_form" model="ir.ui.view">
+        <field name="name">salon.topup.form</field>
+        <field name="model">salon.topup</field>
+        <field name="arch" type="xml">
+<form><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="booking_id" invisible="1"/><group><group><field name="client_id" options="{'no_create': True}"/><field name="plan_id" options="{'no_create': True}" invisible="booking_id"/><field name="amount"/><field name="bonus" invisible="not bonus"/></group><group><field name="journal_id" options="{'no_create': True, 'no_open': True}"/><field name="reference"/><field name="staff_id" options="{'no_create': True}"/></group></group><footer><button name="action_topup" string="Record Payment" type="object" class="btn-primary"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+    <record id="action_salon_topup" model="ir.actions.act_window">
+        <field name="name">Add Credit</field><field name="res_model">salon.topup</field><field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_salon_credit_change_form" model="ir.ui.view">
+        <field name="name">salon.credit.change.form</field>
+        <field name="model">salon.credit.change</field>
+        <field name="arch" type="xml">
+<form><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><group><group><field name="client_id" options="{'no_create': True}"/><field name="credit_paid"/><field name="credit_bonus"/></group><group><field name="what" widget="radio"/><field name="amount"/><field name="target_id" invisible="what != 'transfer'" options="{'no_create': True}"/><field name="journal_id" invisible="what != 'refund'" options="{'no_create': True, 'no_open': True}"/><field name="days" invisible="what != 'bonus'"/><field name="reason" invisible="what != 'bonus'"/></group></group><footer><button name="action_apply" string="Do It" type="object" class="btn-primary"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+    <record id="action_salon_credit_change" model="ir.actions.act_window">
+        <field name="name">Change Credit</field><field name="res_model">salon.credit.change</field><field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_salon_gift_sell_form" model="ir.ui.view">
+        <field name="name">salon.gift.sell.form</field>
+        <field name="model">salon.gift.sell</field>
+        <field name="arch" type="xml">
+<form><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><group><group><field name="buyer_id"/><field name="amount"/><field name="journal_id" options="{'no_create': True, 'no_open': True}"/></group><group><field name="recipient"/><field name="message"/></group></group><footer><button name="action_sell" string="Sell" type="object" class="btn-primary"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+    <record id="action_salon_gift_sell" model="ir.actions.act_window">
+        <field name="name">Sell Gift Card</field><field name="res_model">salon.gift.sell</field><field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_salon_gift_claim_form" model="ir.ui.view">
+        <field name="name">salon.gift.claim.form</field>
+        <field name="model">salon.gift.claim</field>
+        <field name="arch" type="xml">
+<form><group><field name="code"/><field name="client_id"/></group><footer><button name="action_claim" string="Add to Credit" type="object" class="btn-primary"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+    <record id="action_salon_gift_claim" model="ir.actions.act_window">
+        <field name="name">Use Gift Card</field><field name="res_model">salon.gift.claim</field><field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_salon_code_form" model="ir.ui.view">
+        <field name="name">salon.code.form</field>
+        <field name="model">salon.code</field>
+        <field name="arch" type="xml">
+<form><field name="bill_id" invisible="1"/><group><field name="code"/></group><footer><button name="action_use" string="Use Code" type="object" class="btn-primary"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+    <record id="view_salon_staff_payment_form" model="ir.ui.view">
+        <field name="name">salon.staff.payment.form</field>
+        <field name="model">salon.staff.payment</field>
+        <field name="arch" type="xml">
+<form><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="statement_id" invisible="1"/><group><field name="staff_id" invisible="statement_id" options="{'no_create': True}"/><field name="to_pay" invisible="not statement_id"/><field name="amount" invisible="statement_id"/><field name="note" invisible="statement_id"/><field name="journal_id" options="{'no_create': True, 'no_open': True}"/></group><footer><button name="action_pay" string="Pay" type="object" class="btn-primary"/><button string="Close" special="cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+    <record id="action_salon_staff_payment" model="ir.actions.act_window">
+        <field name="name">Give Advance</field><field name="res_model">salon.staff.payment</field><field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

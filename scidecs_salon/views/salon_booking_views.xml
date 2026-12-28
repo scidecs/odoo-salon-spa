@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_salon_booking_list" model="ir.ui.view">
+        <field name="name">salon.booking.list</field>
+        <field name="model">salon.booking</field>
+        <field name="arch" type="xml">
+<tree><field name="name"/><field name="start"/><field name="client_id"/><field name="phone" optional="hide"/><field name="line_ids" widget="many2many_tags" context="{'salon_service_only': True}" optional="show"/><field name="people" optional="hide"/><field name="amount" sum="Total"/><field name="source" optional="hide"/><field name="branch_id" optional="hide"/><field name="state" widget="badge" decoration-info="state == 'confirmed'" decoration-warning="state in ('arrived', 'in_service')" decoration-success="state == 'done'" decoration-muted="state in ('cancelled', 'no_show')"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_booking_form" model="ir.ui.view">
+        <field name="name">salon.booking.form</field>
+        <field name="model">salon.booking</field>
+        <field name="arch" type="xml">
+<form><field name="bill_count" invisible="1"/><field name="suggestion_ids" invisible="1"/>
+    <header>
+        <button name="action_arrived" string="Arrived" type="object" class="btn-primary" invisible="state != 'confirmed' or not id"/>
+        <button name="action_start" string="Start" type="object" class="btn-primary" invisible="state != 'arrived'"/>
+        <button name="action_finish" string="Finish" type="object" class="btn-primary" invisible="state != 'in_service'"/>
+        <button name="action_bill" string="Bill" type="object" class="btn-primary" invisible="state not in ('in_service', 'done')" groups="scidecs_salon.group_salon_reception"/>
+        <button name="action_move" string="Move" type="object" invisible="state not in ('confirmed', 'arrived') or not id" groups="scidecs_salon.group_salon_reception"/>
+        <button name="action_repeat" string="Repeat" type="object" invisible="not id" groups="scidecs_salon.group_salon_reception"/>
+        <button name="action_deposit" string="Take Deposit" type="object" invisible="state not in ('confirmed', 'arrived') or not id" groups="scidecs_salon.group_salon_reception"/>
+        <button name="action_whatsapp" string="WhatsApp" type="object" invisible="not phone or not id" groups="scidecs_salon.group_salon_reception"/>
+        <button name="action_no_show" string="Did Not Come" type="object" invisible="state != 'confirmed' or not id" groups="scidecs_salon.group_salon_reception"/>
+        <button name="action_cancel" string="Cancel Booking" type="object" invisible="state not in ('confirmed', 'arrived') or not id" groups="scidecs_salon.group_salon_reception" confirm="Cancel this booking?"/>
+        <button name="action_charge_fee" string="Charge Fee" type="object" invisible="state != 'no_show' and not (state == 'cancelled' and late_cancel)" groups="scidecs_salon.group_salon_reception"/>
+        <button name="action_reopen" string="Put Back" type="object" invisible="state not in ('cancelled', 'no_show')" groups="scidecs_salon.group_salon_reception"/>
+        <field name="state" widget="statusbar" statusbar_visible="confirmed,arrived,in_service,done"/>
+    </header>
+    <div class="alert alert-warning mb-0" role="alert" invisible="not warning"><field name="warning" nolabel="1" readonly="1"/></div>
+    <sheet>
+    <field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="can_edit" invisible="1"/><field name="late_cancel" invisible="1"/><field name="is_manager" invisible="1"/>
+    <div class="oe_button_box" name="button_box"><button name="action_view_bills" type="object" class="oe_stat_button" invisible="not bill_count" groups="scidecs_salon.group_salon_reception"><field name="bill_count" widget="statinfo" string="Bills"/></button></div>
+    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+    <group>
+        <group><field name="client_id" readonly="not can_edit"/><field name="phone" widget="phone"/><field name="people" readonly="not can_edit"/><field name="source" readonly="not can_edit"/></group>
+        <group><field name="start"/><field name="branch_id" readonly="not can_edit" options="{'no_create': True}"/><field name="amount"/><field name="deposit" invisible="not deposit"/><field name="allow_exception" readonly="not is_manager"/><field name="cancel_reason" invisible="state not in ('cancelled', 'no_show')"/></group>
+    </group>
+    <notebook>
+        <page string="Services" name="services">
+            <field name="line_ids" context="{'default_branch_id': branch_id}"><tree editable="bottom" delete="1"><field name="company_id" column_invisible="1"/>
+                <field name="service_id" readonly="not parent.can_edit" options="{'no_create': True}"/><field name="start" readonly="not parent.can_edit"/><field name="minutes" readonly="not parent.can_edit"/><field name="staff_id" readonly="not parent.can_edit" options="{'no_create': True}"/><field name="staff2_id" readonly="not parent.can_edit" options="{'no_create': True}" optional="hide"/>
+                <field name="room_id" readonly="not parent.can_edit" options="{'no_create': True}" optional="show"/><field name="price" readonly="not parent.can_edit"/><field name="package_line_id" readonly="not parent.can_edit" options="{'no_create': True}" domain="[('id', 'in', package_choice_ids)]" optional="show"/>
+                <field name="person_id" readonly="not parent.can_edit" optional="hide"/><field name="guest" readonly="not parent.can_edit" optional="hide"/><field name="upsell" readonly="not parent.can_edit" optional="hide"/><field name="sold_by_id" readonly="not parent.can_edit" options="{'no_create': True}" optional="hide"/><field name="formula" optional="hide"/>
+                <field name="package_choice_ids" column_invisible="1"/><field name="branch_id" column_invisible="1"/><field name="currency_id" column_invisible="1"/></tree></field>
+            <div groups="scidecs_salon.group_salon_reception" invisible="not suggestion_ids or not can_edit or not id"><separator string="Offer These Too"/>
+                <field name="suggestion_ids" readonly="1" context="{'booking_id': id}"><tree><field name="name"/><field name="minutes"/><field name="price"/><button name="action_add_to_booking" string="Add" type="object" context="{'booking_id': parent.id}"/><field name="currency_id" column_invisible="1"/></tree></field></div>
+        </page>
+        <page string="Materials" name="materials" invisible="state not in ('in_service', 'done')">
+            <field name="material_ids" readonly="state != 'in_service'"><tree editable="bottom"><field name="line_id" domain="[('booking_id', '=', parent.id)]" options="{'no_create': True}"/><field name="product_id" options="{'no_create': True}"/><field name="planned"/><field name="quantity"/><field name="uom_id"/><field name="cost" optional="hide"/><field name="currency_id" column_invisible="1"/></tree></field>
+            <p class="text-muted">Change what was really used before you finish. Finishing takes it from stock.</p></page>
+        <page string="Note" name="note"><field name="note" nolabel="1" placeholder="Anything the team should know"/></page>
+    </notebook>
+    </sheet><div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div></form>
+        </field>
+    </record>
+    <record id="view_salon_booking_search" model="ir.ui.view">
+        <field name="name">salon.booking.search</field>
+        <field name="model">salon.booking</field>
+        <field name="arch" type="xml">
+<search><field name="name"/><field name="client_id"/><field name="phone"/><field name="line_ids" string="Staff" filter_domain="[('line_ids.staff_id', 'ilike', self)]"/>
+    <filter name="today" string="Today" domain="[('start', '&gt;=', context_today().strftime('%Y-%m-%d')), ('start', '&lt;', (context_today() + datetime.timedelta(days=1)).strftime('%Y-%m-%d'))]"/>
+    <filter name="next" string="Coming Up" domain="[('state', '=', 'confirmed')]"/><filter name="no_show" string="Did Not Come" domain="[('state', '=', 'no_show')]"/>
+    <filter name="no_bill" string="Done, No Bill" domain="[('state', '=', 'done'), ('bill_ids', '=', False)]"/><group><filter name="by_day" string="Day" context="{'group_by': 'start:day'}"/><filter name="by_state" string="Status" context="{'group_by': 'state'}"/><filter name="by_branch" string="Branch" context="{'group_by': 'branch_id'}"/><filter name="by_source" string="Booked By" context="{'group_by': 'source'}"/></group></search>
+        </field>
+    </record>
+    <record id="view_salon_booking_pivot" model="ir.ui.view">
+        <field name="name">salon.booking.pivot</field>
+        <field name="model">salon.booking</field>
+        <field name="arch" type="xml">
+<pivot><field name="start" interval="month" type="row"/><field name="state" type="col"/><field name="amount" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="action_salon_booking" model="ir.actions.act_window">
+        <field name="name">Bookings</field><field name="res_model">salon.booking</field><field name="view_mode">tree,form,pivot</field>
+        <field name="context">{'search_default_next': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No bookings yet</p><p>Use New Booking on the day board to find a free time.</p></field>
+    </record>
+    <record id="view_salon_booking_line_calendar" model="ir.ui.view">
+        <field name="name">salon.booking.line.calendar</field>
+        <field name="model">salon.booking.line</field>
+        <field name="arch" type="xml">
+<calendar date_start="start" date_stop="end" color="staff_id" mode="week" event_open_popup="true" create="false" quick_create="0"><field name="client_id"/><field name="service_id"/><field name="staff_id" filters="1"/><field name="room_id"/><field name="state"/></calendar>
+        </field>
+    </record>
+    <record id="view_salon_booking_line_list" model="ir.ui.view">
+        <field name="name">salon.booking.line.list</field>
+        <field name="model">salon.booking.line</field>
+        <field name="arch" type="xml">
+<tree create="false" edit="false"><field name="start"/><field name="client_id"/><field name="service_id"/><field name="staff_id"/><field name="room_id" optional="hide"/><field name="minutes" sum="Total"/><field name="price" sum="Total"/><field name="state" widget="badge" decoration-info="state == 'confirmed'" decoration-warning="state in ('arrived', 'in_service')" decoration-success="state == 'done'" decoration-muted="state in ('cancelled', 'no_show')"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/><button name="action_open" string="Open" type="object"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_booking_line_form" model="ir.ui.view">
+        <field name="name">salon.booking.line.form</field>
+        <field name="model">salon.booking.line</field>
+        <field name="arch" type="xml">
+<form create="false" edit="false"><field name="branch_id" invisible="1"/><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><group><group><field name="booking_id"/><field name="client_id"/><field name="service_id"/><field name="allergies" invisible="not allergies" class="text-danger"/></group><group><field name="start"/><field name="end"/><field name="staff_id"/><field name="room_id"/><field name="state"/></group></group></sheet></form>
+        </field>
+    </record>
+    <record id="view_salon_booking_line_search" model="ir.ui.view">
+        <field name="name">salon.booking.line.search</field>
+        <field name="model">salon.booking.line</field>
+        <field name="arch" type="xml">
+<search><field name="client_id"/><field name="service_id"/><field name="staff_id"/><filter name="live" string="Not Cancelled" domain="[('state', 'not in', ('cancelled', 'no_show'))]"/><group><filter name="by_staff" string="Staff" context="{'group_by': 'staff_id'}"/><filter name="by_service" string="Service" context="{'group_by': 'service_id'}"/><filter name="by_day" string="Day" context="{'group_by': 'start:day'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_salon_booking_line" model="ir.actions.act_window">
+        <field name="name">Calendar</field><field name="res_model">salon.booking.line</field><field name="view_mode">calendar,tree,form</field>
+        <field name="context">{'search_default_live': 1}</field>
+    </record>
+    <record id="view_salon_waiting_list" model="ir.ui.view">
+        <field name="name">salon.waiting.list</field>
+        <field name="model">salon.waiting</field>
+        <field name="arch" type="xml">
+<tree><field name="client_id"/><field name="phone"/><field name="service_ids" widget="many2many_tags"/><field name="staff_id"/><field name="date_from"/><field name="date_to"/><field name="note" optional="hide"/><field name="state" widget="badge"/><button name="action_book" string="Book" type="object" invisible="state != 'waiting'"/><button name="action_drop" string="Drop" type="object" invisible="state != 'waiting'"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_waiting_form" model="ir.ui.view">
+        <field name="name">salon.waiting.form</field>
+        <field name="model">salon.waiting</field>
+        <field name="arch" type="xml">
+<form><header><button name="action_book" string="Book" type="object" class="btn-primary" invisible="state != 'waiting'"/><button name="action_drop" string="Drop" type="object" invisible="state != 'waiting'"/><field name="state" widget="statusbar"/></header><sheet><field name="company_id" invisible="1"/><group><group><field name="client_id"/><field name="phone"/><field name="service_ids" widget="many2many_tags"/><field name="staff_id"/></group><group><field name="date_from"/><field name="date_to"/><field name="branch_id"/><field name="note"/></group></group></sheet></form>
+        </field>
+    </record>
+    <record id="view_salon_waiting_search" model="ir.ui.view">
+        <field name="name">salon.waiting.search</field>
+        <field name="model">salon.waiting</field>
+        <field name="arch" type="xml">
+<search><field name="client_id"/><field name="service_ids"/><filter name="waiting" string="Waiting" domain="[('state', '=', 'waiting')]"/></search>
+        </field>
+    </record>
+    <record id="action_salon_waiting" model="ir.actions.act_window">
+        <field name="name">Waiting List</field><field name="res_model">salon.waiting</field><field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_waiting': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nobody is waiting</p><p>When a booking is cancelled, the app shows who is waiting for that time.</p></field>
+    </record>
+    <record id="view_salon_booking_material_pivot" model="ir.ui.view">
+        <field name="name">salon.booking.material.pivot</field>
+        <field name="model">salon.booking.material</field>
+        <field name="arch" type="xml">
+<pivot><field name="product_id" type="row"/><field name="staff_id" type="col"/><field name="planned" type="measure"/><field name="quantity" type="measure"/><field name="difference" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="view_salon_booking_material_list" model="ir.ui.view">
+        <field name="name">salon.booking.material.list</field>
+        <field name="model">salon.booking.material</field>
+        <field name="arch" type="xml">
+<tree create="false" edit="false"><field name="date"/><field name="product_id"/><field name="service_id"/><field name="staff_id"/><field name="planned"/><field name="quantity"/><field name="uom_id"/><field name="difference" decoration-danger="difference &gt; 0"/><field name="cost" sum="Total"/><field name="currency_id" column_invisible="1"/></tree>
+        </field>
+    </record>
+    <record id="action_salon_booking_material" model="ir.actions.act_window">
+        <field name="name">Materials Used</field><field name="res_model">salon.booking.material</field><field name="view_mode">pivot,tree</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+    </record>
+</odoo>

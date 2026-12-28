@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_salon_topup_plan_list" model="ir.ui.view">
+        <field name="name">salon.topup.plan.list</field>
+        <field name="model">salon.topup.plan</field>
+        <field name="arch" type="xml">
+<tree editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="pay"/><field name="bonus"/><field name="bonus_days"/><field name="total"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="action_salon_topup_plan" model="ir.actions.act_window">
+        <field name="name">Top-up Plans</field><field name="res_model">salon.topup.plan</field><field name="view_mode">tree</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Pay 5,000, spend 6,000</p><p>What the client pays never expires. The extra credit can.</p></field>
+    </record>
+    <record id="view_salon_credit_list" model="ir.ui.view">
+        <field name="name">salon.credit.list</field>
+        <field name="model">salon.credit</field>
+        <field name="arch" type="xml">
+<tree create="false" edit="false" delete="false"><field name="date"/><field name="client_id"/><field name="name"/><field name="kind" widget="badge" decoration-success="kind == 'paid'" decoration-info="kind == 'bonus'"/><field name="amount" sum="Total"/><field name="left" sum="Left"/><field name="expiry"/><field name="state" widget="badge"/><field name="staff_id" optional="hide"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_credit_form" model="ir.ui.view">
+        <field name="name">salon.credit.form</field>
+        <field name="model">salon.credit</field>
+        <field name="arch" type="xml">
+<form create="false" edit="false" delete="false"><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><div class="oe_title"><h1><field name="name"/></h1></div><group><group><field name="client_id"/><field name="kind"/><field name="reason"/><field name="staff_id"/></group><group><field name="date"/><field name="expiry"/><field name="amount"/><field name="left"/><field name="payment_id"/></group></group><field name="use_ids"><tree><field name="why"/><field name="bill_id"/><field name="used_by_id"/><field name="amount"/><field name="currency_id" column_invisible="1"/></tree></field></sheet></form>
+        </field>
+    </record>
+    <record id="view_salon_credit_search" model="ir.ui.view">
+        <field name="name">salon.credit.search</field>
+        <field name="model">salon.credit</field>
+        <field name="arch" type="xml">
+<search><field name="client_id"/><field name="name"/><filter name="open" string="Available" domain="[('state', '=', 'open')]"/><filter name="paid" string="Paid" domain="[('kind', '=', 'paid')]"/><filter name="bonus" string="Bonus" domain="[('kind', '=', 'bonus')]"/><group><filter name="by_client" string="Client" context="{'group_by': 'client_id'}"/><filter name="by_kind" string="Type" context="{'group_by': 'kind'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_salon_credit" model="ir.actions.act_window">
+        <field name="name">Client Credit</field><field name="res_model">salon.credit</field><field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No credit yet</p><p>Open a client and press Add Credit.</p></field>
+    </record>
+    <record id="view_salon_gift_card_list" model="ir.ui.view">
+        <field name="name">salon.gift.card.list</field>
+        <field name="model">salon.gift.card</field>
+        <field name="arch" type="xml">
+<tree create="false" edit="false" delete="false"><field name="date"/><field name="name"/><field name="buyer_id"/><field name="recipient"/><field name="amount" sum="Total"/><field name="state" widget="badge" decoration-success="state == 'active'"/><field name="client_id"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_gift_card_form" model="ir.ui.view">
+        <field name="name">salon.gift.card.form</field>
+        <field name="model">salon.gift.card</field>
+        <field name="arch" type="xml">
+<form create="false" edit="false" delete="false"><header><button name="%(report_gift_card)d" string="Print" type="action" class="btn-primary"/><field name="state" widget="statusbar"/></header><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><div class="oe_title"><h1><field name="name"/></h1></div><group><group><field name="buyer_id"/><field name="recipient"/><field name="message"/></group><group><field name="amount"/><field name="date"/><field name="client_id" invisible="not client_id"/><field name="claimed_on" invisible="not claimed_on"/></group></group></sheet></form>
+        </field>
+    </record>
+    <record id="action_salon_gift_card" model="ir.actions.act_window">
+        <field name="name">Gift Cards</field><field name="res_model">salon.gift.card</field><field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No gift cards sold yet</p><p>Use Sell Gift Card. Whoever brings the code gets the amount as credit.</p></field>
+    </record>
+    <record id="view_salon_package_list" model="ir.ui.view">
+        <field name="name">salon.package.list</field>
+        <field name="model">salon.package</field>
+        <field name="arch" type="xml">
+<tree><field name="sequence" widget="handle"/><field name="name"/><field name="price"/><field name="normal_price"/><field name="saving"/><field name="valid_days"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_package_form" model="ir.ui.view">
+        <field name="name">salon.package.form</field>
+        <field name="model">salon.package</field>
+        <field name="arch" type="xml">
+<form><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="active" invisible="1"/><widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+    <div class="oe_title"><h1><field name="name" placeholder="For example: 10 Facials, Pay for 8"/></h1></div>
+    <group><group><field name="price"/><field name="tax_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="normal_price"/><field name="saving"/></group><group><field name="valid_days"/><field name="shareable"/><field name="product_id" groups="base.group_no_one"/></group></group>
+    <field name="line_ids"><tree editable="bottom"><field name="service_ids" widget="many2many_tags"/><field name="sessions"/></tree></field>
+    <field name="description" placeholder="What the client should know"/></sheet></form>
+        </field>
+    </record>
+    <record id="action_salon_package" model="ir.actions.act_window">
+        <field name="name">Packages</field><field name="res_model">salon.package</field><field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Sell sessions in advance</p><p>Ten massages for the price of eight, or a bridal package with several services.</p></field>
+    </record>
+    <record id="view_salon_client_package_list" model="ir.ui.view">
+        <field name="name">salon.client.package.list</field>
+        <field name="model">salon.client.package</field>
+        <field name="arch" type="xml">
+<tree create="false"><field name="client_id"/><field name="package_id"/><field name="date"/><field name="expiry"/><field name="sessions"/><field name="left"/><field name="state" widget="badge"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_client_package_form" model="ir.ui.view">
+        <field name="name">salon.client.package.form</field>
+        <field name="model">salon.client.package</field>
+        <field name="arch" type="xml">
+<form create="false"><sheet><field name="company_id" invisible="1"/><group><group><field name="client_id"/><field name="package_id"/><field name="bill_id" groups="scidecs_salon.group_salon_reception"/></group><group><field name="date"/><field name="expiry"/><field name="state" widget="badge"/></group></group><field name="line_ids"><tree><field name="service_ids" widget="many2many_tags"/><field name="sessions"/><field name="left"/></tree></field></sheet></form>
+        </field>
+    </record>
+    <record id="view_salon_client_package_search" model="ir.ui.view">
+        <field name="name">salon.client.package.search</field>
+        <field name="model">salon.client.package</field>
+        <field name="arch" type="xml">
+<search><field name="client_id"/><field name="package_id"/><filter name="left" string="Sessions Left" domain="[('left', '&gt;', 0), ('cancelled', '=', False)]"/><filter name="ending" string="Ends Within 30 Days" domain="[('left', '&gt;', 0), ('expiry', '&lt;=', (context_today() + datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/></search>
+        </field>
+    </record>
+    <record id="action_salon_client_package" model="ir.actions.act_window">
+        <field name="name">Packages Sold</field><field name="res_model">salon.client.package</field><field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_left': 1}</field>
+    </record>
+    <record id="view_salon_membership_plan_list" model="ir.ui.view">
+        <field name="name">salon.membership.plan.list</field>
+        <field name="model">salon.membership.plan</field>
+        <field name="arch" type="xml">
+<tree><field name="sequence" widget="handle"/><field name="name"/><field name="price"/><field name="months"/><field name="service_discount"/><field name="product_discount"/><field name="bonus"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_membership_plan_form" model="ir.ui.view">
+        <field name="name">salon.membership.plan.form</field>
+        <field name="model">salon.membership.plan</field>
+        <field name="arch" type="xml">
+<form><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><div class="oe_title"><h1><field name="name" placeholder="For example: Gold"/></h1></div><group><group><field name="price"/><field name="tax_ids" widget="many2many_tags" options="{'no_create': True}"/><field name="months"/></group><group><field name="service_discount"/><field name="product_discount"/><field name="bonus"/><field name="bonus_days" invisible="not bonus"/><field name="product_id" groups="base.group_no_one"/></group></group><field name="description" placeholder="Benefits"/></sheet></form>
+        </field>
+    </record>
+    <record id="action_salon_membership_plan" model="ir.actions.act_window">
+        <field name="name">Membership Plans</field><field name="res_model">salon.membership.plan</field><field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a membership</p><p>A yearly price with a discount on services and products, and credit on joining.</p></field>
+    </record>
+    <record id="view_salon_membership_list" model="ir.ui.view">
+        <field name="name">salon.membership.list</field>
+        <field name="model">salon.membership</field>
+        <field name="arch" type="xml">
+<tree create="false"><field name="client_id"/><field name="plan_id"/><field name="date_from"/><field name="date_to"/><field name="state" widget="badge" decoration-success="state == 'active'"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_membership_form" model="ir.ui.view">
+        <field name="name">salon.membership.form</field>
+        <field name="model">salon.membership</field>
+        <field name="arch" type="xml">
+<form create="false"><sheet><field name="company_id" invisible="1"/><group><group><field name="client_id"/><field name="plan_id"/></group><group><field name="date_from"/><field name="date_to"/><field name="state"/></group></group></sheet></form>
+        </field>
+    </record>
+    <record id="view_salon_membership_search" model="ir.ui.view">
+        <field name="name">salon.membership.search</field>
+        <field name="model">salon.membership</field>
+        <field name="arch" type="xml">
+<search><field name="client_id"/><field name="plan_id"/><filter name="running" string="Running" domain="[('cancelled', '=', False), ('date_to', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/><filter name="ending" string="Ends Within 30 Days" domain="[('cancelled', '=', False), ('date_to', '&gt;=', context_today().strftime('%Y-%m-%d')), ('date_to', '&lt;=', (context_today() + datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/></search>
+        </field>
+    </record>
+    <record id="action_salon_membership" model="ir.actions.act_window">
+        <field name="name">Members</field><field name="res_model">salon.membership</field><field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_running': 1}</field>
+    </record>
+    <record id="view_salon_offer_list" model="ir.ui.view">
+        <field name="name">salon.offer.list</field>
+        <field name="model">salon.offer</field>
+        <field name="arch" type="xml">
+<tree><field name="sequence" widget="handle"/><field name="name"/><field name="kind"/><field name="value"/><field name="code"/><field name="who"/><field name="date_from"/><field name="date_to"/><field name="used_count"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+    <record id="view_salon_offer_form" model="ir.ui.view">
+        <field name="name">salon.offer.form</field>
+        <field name="model">salon.offer</field>
+        <field name="arch" type="xml">
+<form><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="active" invisible="1"/><widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+    <div class="oe_title"><h1><field name="name" placeholder="For example: Quiet Tuesday"/></h1></div>
+    <group>
+        <group string="What"><field name="kind"/><field name="value" invisible="kind == 'buy_get'"/><field name="buy_qty" invisible="kind != 'buy_get'"/><field name="get_qty" invisible="kind != 'buy_get'"/>
+            <field name="scope" invisible="kind == 'combo'"/><field name="service_ids" widget="many2many_tags" invisible="scope == 'products' and kind != 'combo'" required="kind == 'combo'"/><field name="category_ids" widget="many2many_tags" invisible="scope == 'products' or kind == 'combo'"/><field name="product_ids" widget="many2many_tags" invisible="scope == 'services' or kind == 'combo'"/><field name="code"/></group>
+        <group string="Who"><field name="who"/><field name="birthday_days" invisible="who != 'birthday'"/><field name="tag_ids" widget="many2many_tags" invisible="who != 'tag'"/><field name="min_amount"/><field name="min_people"/><field name="with_member"/><field name="limit_client"/><field name="limit_total"/><field name="used_count"/></group>
+        <group string="When"><field name="date_from"/><field name="date_to"/><label for="hour_from" string="Between"/><div><field name="hour_from" widget="float_time" class="oe_inline"/> and <field name="hour_to" widget="float_time" class="oe_inline"/></div><field name="branch_ids" widget="many2many_tags"/></group>
+        <group string="Days"><field name="on_mon"/><field name="on_tue"/><field name="on_wed"/><field name="on_thu"/><field name="on_fri"/><field name="on_sat"/><field name="on_sun"/></group>
+    </group></sheet><div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div></form>
+        </field>
+    </record>
+    <record id="action_salon_offer" model="ir.actions.act_window">
+        <field name="name">Offers</field><field name="res_model">salon.offer</field><field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add an offer</p><p>Quiet hours, first visits, birthdays, sets of services, buy two get one. The best offer for the client is used by itself.</p></field>
+    </record>
+</odoo>

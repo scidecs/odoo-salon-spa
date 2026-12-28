@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="scidecs_salon.Board">
+        <div class="o_salon_board d-flex flex-column h-100 bg-view">
+            <t t-if="this.state.data">
+                <div t-if="this.state.data.empty" class="m-auto text-center p-4"><h2>No branch yet</h2><p class="text-muted">A salon manager can add one under Settings, Branches.</p></div>
+                <t t-else="">
+                    <div class="d-flex flex-wrap align-items-center gap-2 p-2 border-bottom">
+                        <button class="btn btn-primary" t-if="this.state.data.reception and this.state.data.has_services and this.state.data.columns.length" t-on-click="() => this.newBooking()">New Booking</button>
+                        <div class="btn-group" role="group" aria-label="Day">
+                            <button class="btn btn-secondary" title="Day before" aria-label="Day before" t-on-click="() => this.shift(-1)"><span class="o_salon_glyph">&#8249;</span></button>
+                            <button class="btn btn-secondary" t-on-click="() => this.load(this.state.data.today)">Today</button>
+                            <button class="btn btn-secondary" title="Next day" aria-label="Next day" t-on-click="() => this.shift(1)"><span class="o_salon_glyph">&#8250;</span></button>
+                        </div>
+                        <input type="date" class="form-control w-auto" aria-label="Go to date" t-att-value="this.state.data.day" t-on-change="(ev) => this.goTo(ev)"/>
+                        <select t-if="this.state.data.branches.length gt 1" class="form-select w-auto" aria-label="Branch" t-on-change="(ev) => this.pickBranch(ev)">
+                            <t t-foreach="this.state.data.branches" t-as="b" t-key="b.id"><option t-att-value="b.id" t-att-selected="b.id === this.state.data.branch_id" t-out="b.name"/></t>
+                        </select>
+                        <select t-if="this.phone" class="form-select w-auto" aria-label="Person" t-on-change="(ev) => this.pickPerson(ev)">
+                            <t t-foreach="this.state.data.columns" t-as="c" t-key="c.id"><option t-att-value="c.id" t-att-selected="c.id === this.columns[0].id" t-out="c.name"/></t>
+                        </select>
+                        <strong class="d-none d-lg-inline ms-2" t-out="this.state.data.title"/>
+                        <div class="ms-md-auto d-flex flex-wrap gap-2">
+                            <button class="o_salon_stat" t-on-click="() => this.openList('booked')"><b t-out="this.state.data.stats.booked"/> booked</button>
+                            <button class="o_salon_stat" t-on-click="() => this.openList('here')"><b t-out="this.state.data.stats.here"/> here now</button>
+                            <button class="o_salon_stat" t-on-click="() => this.openList('done')"><b t-out="this.state.data.stats.done"/> done</button>
+                            <button class="o_salon_stat" t-if="this.state.data.reception" t-on-click="() => this.openList('waiting')"><b t-out="this.state.data.stats.waiting"/> waiting</button>
+                        </div>
+                    </div>
+
+                    <div t-if="!this.state.data.has_services or !this.state.data.columns.length" class="m-auto text-center p-4" style="max-width: 560px;">
+                        <img src="/scidecs_salon/static/description/icon.png" alt="" class="mb-3 mx-auto d-block" style="width: 72px;"/>
+                        <t t-if="!this.state.data.manager"><h2>Nothing to show yet</h2><p class="text-muted">Ask a salon manager to add services and staff, and to link your Odoo user to your name.</p></t>
+                        <t t-elif="!this.state.data.has_services">
+                            <h2>Start with your services</h2>
+                            <p class="text-muted">Load a short list of common hair, beauty, nail and massage services and set your prices, or add your own.</p>
+                            <button class="btn btn-primary btn-lg" t-on-click="() => this.starter()">Load Starter Services</button>
+                        </t>
+                        <t t-else="">
+                            <h2>Now add your team</h2>
+                            <p class="text-muted">Everyone who takes bookings gets a column on this board.</p>
+                            <button class="btn btn-primary btn-lg" t-on-click="() => this.addStaff()">Add Staff</button>
+                        </t>
+                    </div>
+
+                    <div t-else="" class="o_salon_scroll flex-grow-1 overflow-auto">
+                        <div class="o_salon_grid">
+                            <div class="o_salon_times">
+                                <div class="o_salon_head"/>
+                                <div class="position-relative" t-att-style="this.height">
+                                    <t t-foreach="this.hours" t-as="h" t-key="h"><div class="o_salon_hour"><span t-out="this.clock(h)"/></div></t>
+                                </div>
+                            </div>
+                            <t t-foreach="this.columns" t-as="col" t-key="col.id">
+                                <div class="o_salon_col">
+                                    <div class="o_salon_head">
+                                        <img t-if="col.image" class="o_salon_face" alt="" t-attf-src="/web/image/salon.staff/{{col.id}}/image_128"/>
+                                        <div class="text-truncate"><b class="d-block text-truncate" t-out="col.name"/><small class="text-muted" t-out="col.role"/></div>
+                                    </div>
+                                    <div class="o_salon_body position-relative" t-att-class="{ o_salon_can_book: this.state.data.reception and col.id }" t-att-style="this.height" t-on-click="(ev) => this.clickColumn(ev, col)">
+                                        <t t-foreach="this.hours" t-as="h" t-key="h"><div class="o_salon_hour"/></t>
+                                        <t t-if="col.id"><t t-foreach="this.closed(col)" t-as="gap" t-key="gap.key"><div class="o_salon_closed" t-att-style="gap.style"/></t></t>
+                                        <t t-foreach="col.items" t-as="item" t-key="item.id">
+                                            <button type="button" class="o_salon_item" t-attf-class="o_salon_{{item.state}}" t-att-style="this.itemStyle(item)" t-attf-title="{{item.clock}} {{item.client}}, {{item.service}} {{item.room}}" t-on-click.stop="() => this.openItem(item)">
+                                                <span t-if="item.set_to" class="o_salon_setting" t-att-style="this.setStyle(item)"/>
+                                                <span class="o_salon_text"><b t-out="item.client"/><span t-if="item.alert" class="o_salon_alert" title="Allergy or health note">!</span><br/><t t-out="item.clock"/> <t t-out="item.service"/><t t-if="item.room">, <t t-out="item.room"/></t></span>
+                                            </button>
+                                        </t>
+                                        <div t-if="this.state.data.now gt -1" class="o_salon_now" t-att-style="this.span(this.state.data.now, this.state.data.now)"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>
