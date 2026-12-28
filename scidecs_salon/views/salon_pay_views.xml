@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_salon_pay_plan_list" model="ir.ui.view">
+        <field name="name">salon.pay.plan.list</field>
+        <field name="model">salon.pay.plan</field>
+        <field name="arch" type="xml">
+<list><field name="sequence" widget="handle"/><field name="name"/><field name="terms"/><field name="staff_ids" widget="many2many_tags"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="view_salon_pay_plan_form" model="ir.ui.view">
+        <field name="name">salon.pay.plan.form</field>
+        <field name="model">salon.pay.plan</field>
+        <field name="arch" type="xml">
+<form><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="active" invisible="1"/><widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+    <div class="oe_title"><h1><field name="name" placeholder="For example: Senior Stylist"/></h1></div>
+    <group><group><field name="terms" widget="radio"/></group>
+        <group><field name="share" invisible="terms not in ('share', 'rent')"/><field name="rent" invisible="terms != 'rent'"/><field name="after_materials" invisible="terms == 'salary'"/><field name="minimum" invisible="terms == 'rent'"/><field name="upsell_percent"/><field name="tip_percent"/></group></group>
+    <notebook invisible="terms == 'salary'">
+        <page string="Commission" name="rules"><p class="text-muted" invisible="terms not in ('share', 'rent')">Services are paid by the share above. These lines count for products, packages, memberships and top-ups.</p>
+            <field name="rule_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="applies"/><field name="category_ids" widget="many2many_tags" readonly="applies != 'category'"/><field name="service_ids" widget="many2many_tags" readonly="applies != 'service'"/><field name="product_ids" widget="many2many_tags" readonly="applies != 'product'"/><field name="pay"/><field name="value"/></list></field></page>
+        <page string="Monthly Steps" name="steps"><group><field name="slab_mode" widget="radio"/></group><field name="slab_ids"><list editable="bottom"><field name="amount"/><field name="rate"/><field name="currency_id" column_invisible="1"/></list></field></page>
+        <page string="People" name="people"><field name="staff_ids" readonly="1"><list><field name="name"/><field name="role"/><field name="salary"/><field name="currency_id" column_invisible="1"/></list></field></page>
+    </notebook></sheet></form>
+        </field>
+    </record>
+    <record id="action_salon_pay_plan" model="ir.actions.act_window">
+        <field name="name">Pay Plans</field><field name="res_model">salon.pay.plan</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a pay plan</p><p>Fixed salary, salary and commission, commission only, share of revenue or chair rent.</p></field>
+    </record>
+    <record id="view_salon_commission_list" model="ir.ui.view">
+        <field name="name">salon.commission.list</field>
+        <field name="model">salon.commission</field>
+        <field name="arch" type="xml">
+<list create="false" edit="false" delete="false"><field name="date"/><field name="staff_id"/><field name="kind"/><field name="name"/><field name="client_id" optional="hide"/><field name="sales" sum="Total"/><field name="base" optional="hide"/><field name="rate"/><field name="amount" sum="Total"/><field name="statement_id" optional="hide"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="view_salon_commission_pivot" model="ir.ui.view">
+        <field name="name">salon.commission.pivot</field>
+        <field name="model">salon.commission</field>
+        <field name="arch" type="xml">
+<pivot><field name="staff_id" type="row"/><field name="date" interval="month" type="col"/><field name="sales" type="measure"/><field name="amount" type="measure"/></pivot>
+        </field>
+    </record>
+    <record id="view_salon_commission_search" model="ir.ui.view">
+        <field name="name">salon.commission.search</field>
+        <field name="model">salon.commission</field>
+        <field name="arch" type="xml">
+<search><field name="staff_id"/><field name="client_id"/><filter name="month" string="Date" date="date"/><filter name="unpaid" string="Not on a Statement" domain="[('statement_id', '=', False)]"/><group><filter name="by_staff" string="Staff" context="{'group_by': 'staff_id'}"/><filter name="by_kind" string="Type" context="{'group_by': 'kind'}"/><filter name="by_month" string="Month" context="{'group_by': 'date:month'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_salon_commission" model="ir.actions.act_window">
+        <field name="name">Earnings</field><field name="res_model">salon.commission</field><field name="view_mode">list,pivot</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing earned yet</p><p>Every finished bill adds what each person earned.</p></field>
+    </record>
+    <record id="view_salon_target_list" model="ir.ui.view">
+        <field name="name">salon.target.list</field>
+        <field name="model">salon.target</field>
+        <field name="arch" type="xml">
+<list><field name="staff_id"/><field name="date_from"/><field name="date_to"/><field name="measure"/><field name="goal"/><field name="reached"/><field name="percent" decoration-success="percent &gt;= 100" decoration-bf="percent &gt;= 100"/><field name="reward"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/><header><button name="action_next_month" string="Copy to Next Month" type="object" groups="scidecs_salon.group_salon_manager"/></header></list>
+        </field>
+    </record>
+    <record id="view_salon_target_form" model="ir.ui.view">
+        <field name="name">salon.target.form</field>
+        <field name="model">salon.target</field>
+        <field name="arch" type="xml">
+<form><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><group><group><field name="staff_id"/><field name="measure"/><field name="branch_id" invisible="measure != 'team'"/><field name="goal"/></group><group><field name="date_from"/><field name="date_to"/><field name="reached"/><field name="percent"/><field name="reward"/></group></group>
+    <field name="step_ids"><list editable="bottom"><field name="percent"/><field name="kind"/><field name="reward"/></list></field><p class="text-muted">The highest step reached counts. It goes on the pay statement of the month in which the target ends.</p></sheet></form>
+        </field>
+    </record>
+    <record id="view_salon_target_search" model="ir.ui.view">
+        <field name="name">salon.target.search</field>
+        <field name="model">salon.target</field>
+        <field name="arch" type="xml">
+<search><field name="staff_id"/><filter name="now" string="Running" domain="[('date_from', '&lt;=', context_today().strftime('%Y-%m-%d')), ('date_to', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/><group><filter name="by_staff" string="Staff" context="{'group_by': 'staff_id'}"/><filter name="by_month" string="Month" context="{'group_by': 'date_from:month'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_salon_target" model="ir.actions.act_window">
+        <field name="name">Targets</field><field name="res_model">salon.target</field><field name="view_mode">list,form</field>
+        <field name="context">{'search_default_now': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Set a monthly target</p><p>For services, products, packages, upselling or the whole branch, with a reward for each step.</p></field>
+    </record>
+    <record id="view_salon_pay_statement_list" model="ir.ui.view">
+        <field name="name">salon.pay.statement.list</field>
+        <field name="model">salon.pay.statement</field>
+        <field name="arch" type="xml">
+<list><field name="staff_id"/><field name="date_from"/><field name="date_to"/><field name="earned" sum="Total"/><field name="advances" sum="Total"/><field name="to_pay" sum="Total"/><field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'confirmed'" decoration-success="state == 'paid'"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="view_salon_pay_statement_form" model="ir.ui.view">
+        <field name="name">salon.pay.statement.form</field>
+        <field name="model">salon.pay.statement</field>
+        <field name="arch" type="xml">
+<form><field name="move_id" invisible="1"/><header>
+        <button name="action_calculate" string="Calculate" type="object" class="btn-primary" invisible="state != 'draft'" groups="scidecs_salon.group_salon_manager"/>
+        <button name="action_confirm" string="Confirm" type="object" invisible="state != 'draft' or not line_ids" groups="scidecs_salon.group_salon_manager"/>
+        <button name="action_pay" string="Pay" type="object" class="btn-primary" invisible="state != 'confirmed'" groups="scidecs_salon.group_salon_manager"/>
+        <button name="action_draft" string="Back to Draft" type="object" invisible="state != 'confirmed'" groups="scidecs_salon.group_salon_manager"/>
+        <button name="action_print" string="Print" type="object" invisible="not line_ids"/>
+        <field name="state" widget="statusbar"/></header><sheet><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/>
+    <div class="oe_title"><h1><field name="name"/></h1></div>
+    <group><group><field name="staff_id" readonly="state != 'draft'"/><field name="branch_id" readonly="state != 'draft'"/></group><group><field name="date_from" readonly="state != 'draft'"/><field name="date_to" readonly="state != 'draft'"/><field name="move_id" groups="account.group_account_invoice" invisible="not move_id"/></group></group>
+    <notebook><page string="Earnings" name="lines"><field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="sequence" widget="handle"/><field name="kind"/><field name="name" string="Description" readonly="not by_hand"/><field name="amount" readonly="not by_hand" sum="Total"/><field name="by_hand" column_invisible="1"/><field name="currency_id" column_invisible="1"/></list></field>
+        <group class="oe_subtotal_footer"><field name="earned"/><field name="advances" invisible="not advances"/><field name="to_pay" class="oe_subtotal_footer_separator"/></group></page>
+        <page string="Commission in Detail" name="commission"><field name="commission_ids"><list><field name="date"/><field name="kind"/><field name="name"/><field name="sales"/><field name="base"/><field name="rate"/><field name="amount" sum="Total"/><field name="currency_id" column_invisible="1"/></list></field></page>
+        <page string="Advances" name="advances" invisible="not advance_ids"><field name="advance_ids"><list><field name="date"/><field name="note"/><field name="amount"/><field name="currency_id" column_invisible="1"/></list></field></page></notebook>
+    </sheet><chatter/></form>
+        </field>
+    </record>
+    <record id="view_salon_pay_statement_search" model="ir.ui.view">
+        <field name="name">salon.pay.statement.search</field>
+        <field name="model">salon.pay.statement</field>
+        <field name="arch" type="xml">
+<search><field name="staff_id"/><filter name="open" string="Not Paid" domain="[('state', '!=', 'paid')]"/><group><filter name="by_staff" string="Staff" context="{'group_by': 'staff_id'}"/><filter name="by_month" string="Month" context="{'group_by': 'date_from:month'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_salon_pay_statement" model="ir.actions.act_window">
+        <field name="name">Pay Statements</field><field name="res_model">salon.pay.statement</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Make a statement for a person and a month</p><p>Salary, commission, monthly steps, targets, tips and advances are worked out for you.</p></field>
+    </record>
+    <record id="view_salon_advance_list" model="ir.ui.view">
+        <field name="name">salon.advance.list</field>
+        <field name="model">salon.advance</field>
+        <field name="arch" type="xml">
+<list create="false" edit="false" delete="false"><field name="date"/><field name="staff_id"/><field name="amount" sum="Total"/><field name="note"/><field name="statement_id"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="action_salon_advance" model="ir.actions.act_window">
+        <field name="name">Advances</field><field name="res_model">salon.advance</field><field name="view_mode">list</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No advances</p><p>Use Give Advance. It is taken off the next pay statement.</p></field>
+    </record>
+</odoo>

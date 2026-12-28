@@ -1,0 +1,136 @@
+id,name,model_id,group_id/id,operation,domain
+access_salon_usage_settings_settings,salon.usage.settings,salon.usage.settings,base.group_system,crud,
+access_salon_branch_staff,salon.branch,salon.branch,scidecs_salon.group_salon_staff,r,
+access_salon_branch_manager,salon.branch,salon.branch,scidecs_salon.group_salon_manager,crud,
+rule_salon_branch_company,salon.branch company,salon.branch,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_room_staff,salon.room,salon.room,scidecs_salon.group_salon_staff,r,
+access_salon_room_manager,salon.room,salon.room,scidecs_salon.group_salon_manager,crud,
+rule_salon_room_company,salon.room company,salon.room,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_grade_staff,salon.grade,salon.grade,scidecs_salon.group_salon_staff,r,
+access_salon_grade_manager,salon.grade,salon.grade,scidecs_salon.group_salon_manager,crud,
+rule_salon_grade_company,salon.grade company,salon.grade,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_skill_staff,salon.skill,salon.skill,scidecs_salon.group_salon_staff,r,
+access_salon_skill_manager,salon.skill,salon.skill,scidecs_salon.group_salon_manager,crud,
+rule_salon_skill_company,salon.skill company,salon.skill,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_staff_staff,salon.staff,salon.staff,scidecs_salon.group_salon_staff,r,
+access_salon_staff_manager,salon.staff,salon.staff,scidecs_salon.group_salon_manager,crud,
+rule_salon_staff_company,salon.staff company,salon.staff,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_shift_staff,salon.shift,salon.shift,scidecs_salon.group_salon_staff,r,
+access_salon_shift_manager,salon.shift,salon.shift,scidecs_salon.group_salon_manager,crud,
+rule_salon_shift_company,salon.shift company,salon.shift,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_time_off_staff,salon.time.off,salon.time.off,scidecs_salon.group_salon_staff,r,"[('staff_id.user_id', '=', user.id)]"
+access_salon_time_off_reception,salon.time.off,salon.time.off,scidecs_salon.group_salon_reception,crud,
+rule_salon_time_off_company,salon.time.off company,salon.time.off,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_service_category_staff,salon.service.category,salon.service.category,scidecs_salon.group_salon_staff,r,
+access_salon_service_category_manager,salon.service.category,salon.service.category,scidecs_salon.group_salon_manager,crud,
+rule_salon_service_category_company,salon.service.category company,salon.service.category,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_service_staff,salon.service,salon.service,scidecs_salon.group_salon_staff,r,
+access_salon_service_manager,salon.service,salon.service,scidecs_salon.group_salon_manager,crud,
+rule_salon_service_company,salon.service company,salon.service,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_service_grade_staff,salon.service.grade,salon.service.grade,scidecs_salon.group_salon_staff,r,
+access_salon_service_grade_manager,salon.service.grade,salon.service.grade,scidecs_salon.group_salon_manager,crud,
+rule_salon_service_grade_company,salon.service.grade company,salon.service.grade,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_service_material_staff,salon.service.material,salon.service.material,scidecs_salon.group_salon_staff,r,
+access_salon_service_material_manager,salon.service.material,salon.service.material,scidecs_salon.group_salon_manager,crud,
+rule_salon_service_material_company,salon.service.material company,salon.service.material,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_tag_staff,salon.tag,salon.tag,scidecs_salon.group_salon_staff,r,
+access_salon_tag_reception,salon.tag,salon.tag,scidecs_salon.group_salon_reception,cru,
+access_salon_tag_manager,salon.tag,salon.tag,scidecs_salon.group_salon_manager,crud,
+rule_salon_tag_company,salon.tag company,salon.tag,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_family_staff,salon.family,salon.family,scidecs_salon.group_salon_staff,r,
+access_salon_family_reception,salon.family,salon.family,scidecs_salon.group_salon_reception,cru,
+access_salon_family_manager,salon.family,salon.family,scidecs_salon.group_salon_manager,crud,
+rule_salon_family_company,salon.family company,salon.family,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_client_staff,salon.client,salon.client,scidecs_salon.group_salon_staff,r,"['|', ('line_ids.staff_id.user_id', '=', user.id), ('line_ids.staff2_id.user_id', '=', user.id)]"
+access_salon_client_reception,salon.client,salon.client,scidecs_salon.group_salon_reception,crud,
+rule_salon_client_company,salon.client company,salon.client,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_formula_staff,salon.formula,salon.formula,scidecs_salon.group_salon_staff,cru,"['|', ('client_id.line_ids.staff_id.user_id', '=', user.id), ('client_id.line_ids.staff2_id.user_id', '=', user.id)]"
+access_salon_formula_reception,salon.formula,salon.formula,scidecs_salon.group_salon_reception,crud,
+rule_salon_formula_company,salon.formula company,salon.formula,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_patch_test_staff,salon.patch.test,salon.patch.test,scidecs_salon.group_salon_staff,cru,"['|', ('client_id.line_ids.staff_id.user_id', '=', user.id), ('client_id.line_ids.staff2_id.user_id', '=', user.id)]"
+access_salon_patch_test_reception,salon.patch.test,salon.patch.test,scidecs_salon.group_salon_reception,crud,
+rule_salon_patch_test_company,salon.patch.test company,salon.patch.test,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_topup_plan_reception,salon.topup.plan,salon.topup.plan,scidecs_salon.group_salon_reception,r,
+access_salon_topup_plan_manager,salon.topup.plan,salon.topup.plan,scidecs_salon.group_salon_manager,crud,
+rule_salon_topup_plan_company,salon.topup.plan company,salon.topup.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_credit_reception,salon.credit,salon.credit,scidecs_salon.group_salon_reception,r,
+rule_salon_credit_company,salon.credit company,salon.credit,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_credit_use_reception,salon.credit.use,salon.credit.use,scidecs_salon.group_salon_reception,r,
+rule_salon_credit_use_company,salon.credit.use company,salon.credit.use,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_gift_card_reception,salon.gift.card,salon.gift.card,scidecs_salon.group_salon_reception,r,
+rule_salon_gift_card_company,salon.gift.card company,salon.gift.card,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_package_staff,salon.package,salon.package,scidecs_salon.group_salon_staff,r,
+access_salon_package_manager,salon.package,salon.package,scidecs_salon.group_salon_manager,crud,
+rule_salon_package_company,salon.package company,salon.package,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_package_line_staff,salon.package.line,salon.package.line,scidecs_salon.group_salon_staff,r,
+access_salon_package_line_manager,salon.package.line,salon.package.line,scidecs_salon.group_salon_manager,crud,
+rule_salon_package_line_company,salon.package.line company,salon.package.line,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_client_package_staff,salon.client.package,salon.client.package,scidecs_salon.group_salon_staff,r,
+access_salon_client_package_manager,salon.client.package,salon.client.package,scidecs_salon.group_salon_manager,ru,
+rule_salon_client_package_company,salon.client.package company,salon.client.package,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_client_package_line_staff,salon.client.package.line,salon.client.package.line,scidecs_salon.group_salon_staff,r,
+rule_salon_client_package_line_company,salon.client.package.line company,salon.client.package.line,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_membership_plan_staff,salon.membership.plan,salon.membership.plan,scidecs_salon.group_salon_staff,r,
+access_salon_membership_plan_manager,salon.membership.plan,salon.membership.plan,scidecs_salon.group_salon_manager,crud,
+rule_salon_membership_plan_company,salon.membership.plan company,salon.membership.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_membership_staff,salon.membership,salon.membership,scidecs_salon.group_salon_staff,r,
+access_salon_membership_manager,salon.membership,salon.membership,scidecs_salon.group_salon_manager,ru,
+rule_salon_membership_company,salon.membership company,salon.membership,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_offer_staff,salon.offer,salon.offer,scidecs_salon.group_salon_staff,r,
+access_salon_offer_manager,salon.offer,salon.offer,scidecs_salon.group_salon_manager,crud,
+rule_salon_offer_company,salon.offer company,salon.offer,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_booking_staff,salon.booking,salon.booking,scidecs_salon.group_salon_staff,ru,"['|', ('line_ids.staff_id.user_id', '=', user.id), ('line_ids.staff2_id.user_id', '=', user.id)]"
+access_salon_booking_reception,salon.booking,salon.booking,scidecs_salon.group_salon_reception,crud,
+rule_salon_booking_company,salon.booking company,salon.booking,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_booking_line_staff,salon.booking.line,salon.booking.line,scidecs_salon.group_salon_staff,ru,"['|', ('staff_id.user_id', '=', user.id), ('staff2_id.user_id', '=', user.id)]"
+access_salon_booking_line_reception,salon.booking.line,salon.booking.line,scidecs_salon.group_salon_reception,crud,
+rule_salon_booking_line_company,salon.booking.line company,salon.booking.line,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_booking_material_staff,salon.booking.material,salon.booking.material,scidecs_salon.group_salon_staff,crud,"['|', ('line_id.staff_id.user_id', '=', user.id), ('line_id.staff2_id.user_id', '=', user.id)]"
+access_salon_booking_material_reception,salon.booking.material,salon.booking.material,scidecs_salon.group_salon_reception,crud,
+rule_salon_booking_material_company,salon.booking.material company,salon.booking.material,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_waiting_reception,salon.waiting,salon.waiting,scidecs_salon.group_salon_reception,crud,
+rule_salon_waiting_company,salon.waiting company,salon.waiting,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_bill_reception,salon.bill,salon.bill,scidecs_salon.group_salon_reception,crud,
+rule_salon_bill_company,salon.bill company,salon.bill,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_bill_line_reception,salon.bill.line,salon.bill.line,scidecs_salon.group_salon_reception,crud,
+rule_salon_bill_line_company,salon.bill.line company,salon.bill.line,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_pay_plan_manager,salon.pay.plan,salon.pay.plan,scidecs_salon.group_salon_manager,crud,
+rule_salon_pay_plan_company,salon.pay.plan company,salon.pay.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_pay_rule_manager,salon.pay.rule,salon.pay.rule,scidecs_salon.group_salon_manager,crud,
+rule_salon_pay_rule_company,salon.pay.rule company,salon.pay.rule,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_pay_slab_manager,salon.pay.slab,salon.pay.slab,scidecs_salon.group_salon_manager,crud,
+rule_salon_pay_slab_company,salon.pay.slab company,salon.pay.slab,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_commission_staff,salon.commission,salon.commission,scidecs_salon.group_salon_staff,r,"[('user_id', '=', user.id)]"
+access_salon_commission_manager,salon.commission,salon.commission,scidecs_salon.group_salon_manager,r,
+rule_salon_commission_company,salon.commission company,salon.commission,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_target_staff,salon.target,salon.target,scidecs_salon.group_salon_staff,r,"[('user_id', '=', user.id)]"
+access_salon_target_manager,salon.target,salon.target,scidecs_salon.group_salon_manager,crud,
+rule_salon_target_company,salon.target company,salon.target,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_target_step_staff,salon.target.step,salon.target.step,scidecs_salon.group_salon_staff,r,"[('target_id.user_id', '=', user.id)]"
+access_salon_target_step_manager,salon.target.step,salon.target.step,scidecs_salon.group_salon_manager,crud,
+rule_salon_target_step_company,salon.target.step company,salon.target.step,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_pay_statement_staff,salon.pay.statement,salon.pay.statement,scidecs_salon.group_salon_staff,r,"[('staff_id.user_id', '=', user.id), ('state', '!=', 'draft')]"
+access_salon_pay_statement_manager,salon.pay.statement,salon.pay.statement,scidecs_salon.group_salon_manager,crud,
+rule_salon_pay_statement_company,salon.pay.statement company,salon.pay.statement,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_pay_statement_line_staff,salon.pay.statement.line,salon.pay.statement.line,scidecs_salon.group_salon_staff,r,"[('statement_id.staff_id.user_id', '=', user.id), ('statement_id.state', '!=', 'draft')]"
+access_salon_pay_statement_line_manager,salon.pay.statement.line,salon.pay.statement.line,scidecs_salon.group_salon_manager,crud,
+rule_salon_pay_statement_line_company,salon.pay.statement.line company,salon.pay.statement.line,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_advance_staff,salon.advance,salon.advance,scidecs_salon.group_salon_staff,r,"[('staff_id.user_id', '=', user.id)]"
+access_salon_advance_manager,salon.advance,salon.advance,scidecs_salon.group_salon_manager,r,
+rule_salon_advance_company,salon.advance company,salon.advance,,crud,"[('company_id', 'in', company_ids)]"
+access_salon_book_reception,salon.book,salon.book,scidecs_salon.group_salon_reception,crud,
+access_salon_book_time_reception,salon.book.time,salon.book.time,scidecs_salon.group_salon_reception,crud,
+access_salon_move_reception,salon.move,salon.move,scidecs_salon.group_salon_reception,crud,
+access_salon_repeat_reception,salon.repeat,salon.repeat,scidecs_salon.group_salon_reception,crud,
+access_salon_payment_reception,salon.payment,salon.payment,scidecs_salon.group_salon_reception,crud,
+access_salon_payment_line_reception,salon.payment.line,salon.payment.line,scidecs_salon.group_salon_reception,crud,
+access_salon_topup_reception,salon.topup,salon.topup,scidecs_salon.group_salon_reception,crud,
+access_salon_gift_sell_reception,salon.gift.sell,salon.gift.sell,scidecs_salon.group_salon_reception,crud,
+access_salon_gift_claim_reception,salon.gift.claim,salon.gift.claim,scidecs_salon.group_salon_reception,crud,
+access_salon_code_reception,salon.code,salon.code,scidecs_salon.group_salon_reception,crud,
+access_salon_credit_change_manager,salon.credit.change,salon.credit.change,scidecs_salon.group_salon_manager,crud,
+access_salon_staff_payment_manager,salon.staff.payment,salon.staff.payment,scidecs_salon.group_salon_manager,crud,
+access_account_move_salon,account.move of bills,account.move,scidecs_salon.group_salon_reception,r,"[('salon_bill_id', '!=', False)]"
+access_account_move_line_salon,account.move.line of bills,account.move.line,scidecs_salon.group_salon_reception,r,"[('move_id.salon_bill_id', '!=', False)]"
+access_account_payment_salon,account.payment of bills,account.payment,scidecs_salon.group_salon_reception,r,"[('salon_bill_id', '!=', False)]"
+access_account_journal_salon,account.journal,account.journal,scidecs_salon.group_salon_reception,r,

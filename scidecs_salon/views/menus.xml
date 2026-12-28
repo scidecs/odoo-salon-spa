@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_salon_board" model="ir.actions.client">
+        <field name="name">Day Board</field>
+        <field name="tag">scidecs_salon.board</field>
+    </record>
+    <menuitem id="menu_scidecs_salon_root" name="Salon &amp; Spa" sequence="90"
+              web_icon="scidecs_salon,static/description/icon.png" groups="group_salon_staff"/>
+    <menuitem id="menu_salon_board" name="Day Board" parent="menu_scidecs_salon_root" action="action_salon_board" sequence="1"/>
+    <menuitem id="menu_salon_bookings" name="Bookings" parent="menu_scidecs_salon_root" sequence="5"/>
+    <menuitem id="menu_salon_calendar" name="Calendar" parent="menu_salon_bookings" action="action_salon_booking_line" sequence="1"/>
+    <menuitem id="menu_salon_booking" name="All Bookings" parent="menu_salon_bookings" action="action_salon_booking" sequence="2"/>
+    <menuitem id="menu_salon_waiting" name="Waiting List" parent="menu_salon_bookings" action="action_salon_waiting" sequence="3" groups="group_salon_reception"/>
+    <menuitem id="menu_salon_off" name="Time Off" parent="menu_salon_bookings" action="action_salon_time_off" sequence="4" groups="group_salon_reception"/>
+    <menuitem id="menu_salon_clients" name="Clients" parent="menu_scidecs_salon_root" sequence="10"/>
+    <menuitem id="menu_salon_client" name="Clients" parent="menu_salon_clients" action="action_salon_client" sequence="1"/>
+    <menuitem id="menu_salon_due" name="Due Again" parent="menu_salon_clients" action="action_salon_client_due" sequence="2" groups="group_salon_reception"/>
+    <menuitem id="menu_salon_family" name="Families and Groups" parent="menu_salon_clients" action="action_salon_family" sequence="3" groups="group_salon_reception"/>
+    <menuitem id="menu_salon_client_package" name="Packages Sold" parent="menu_salon_clients" action="action_salon_client_package" sequence="4" groups="group_salon_reception"/>
+    <menuitem id="menu_salon_membership" name="Members" parent="menu_salon_clients" action="action_salon_membership" sequence="5" groups="group_salon_reception"/>
+    <menuitem id="menu_salon_credit" name="Client Credit" parent="menu_salon_clients" action="action_salon_credit" sequence="6" groups="group_salon_reception"/>
+    <menuitem id="menu_salon_sales" name="Billing" parent="menu_scidecs_salon_root" sequence="15" groups="group_salon_reception"/>
+    <menuitem id="menu_salon_bill" name="Bills" parent="menu_salon_sales" action="action_salon_bill" sequence="1"/>
+    <menuitem id="menu_salon_topup" name="Add Credit" parent="menu_salon_sales" action="action_salon_topup" sequence="2"/>
+    <menuitem id="menu_salon_gift" name="Gift Cards" parent="menu_salon_sales" action="action_salon_gift_card" sequence="3"/>
+    <menuitem id="menu_salon_gift_sell" name="Sell Gift Card" parent="menu_salon_sales" action="action_salon_gift_sell" sequence="4"/>
+    <menuitem id="menu_salon_gift_claim" name="Use Gift Card" parent="menu_salon_sales" action="action_salon_gift_claim" sequence="5"/>
+    <menuitem id="menu_salon_staff" name="Team" parent="menu_scidecs_salon_root" sequence="20"/>
+    <menuitem id="menu_salon_staff_list" name="Staff" parent="menu_salon_staff" action="action_salon_staff" sequence="1"/>
+    <menuitem id="menu_salon_commission" name="Earnings" parent="menu_salon_staff" action="action_salon_commission" sequence="2"/>
+    <menuitem id="menu_salon_target" name="Targets" parent="menu_salon_staff" action="action_salon_target" sequence="3"/>
+    <menuitem id="menu_salon_statement" name="Pay Statements" parent="menu_salon_staff" action="action_salon_pay_statement" sequence="4"/>
+    <menuitem id="menu_salon_advance" name="Advances" parent="menu_salon_staff" action="action_salon_advance" sequence="5" groups="group_salon_manager"/>
+    <menuitem id="menu_salon_advance_give" name="Give Advance" parent="menu_salon_staff" action="action_salon_staff_payment" sequence="6" groups="group_salon_manager"/>
+    <menuitem id="menu_salon_reports" name="Reports" parent="menu_scidecs_salon_root" sequence="25" groups="group_salon_manager"/>
+    <menuitem id="menu_salon_sales_report" name="Sales" parent="menu_salon_reports" action="action_salon_bill_line" sequence="1"/>
+    <menuitem id="menu_salon_materials" name="Materials Used" parent="menu_salon_reports" action="action_salon_booking_material" sequence="2"/>
+    <menuitem id="menu_salon_offers" name="Offers and Plans" parent="menu_scidecs_salon_root" sequence="30" groups="group_salon_manager"/>
+    <menuitem id="menu_salon_offer" name="Offers" parent="menu_salon_offers" action="action_salon_offer" sequence="1"/>
+    <menuitem id="menu_salon_package" name="Packages" parent="menu_salon_offers" action="action_salon_package" sequence="2"/>
+    <menuitem id="menu_salon_plan" name="Membership Plans" parent="menu_salon_offers" action="action_salon_membership_plan" sequence="3"/>
+    <menuitem id="menu_salon_topup_plan" name="Top-up Plans" parent="menu_salon_offers" action="action_salon_topup_plan" sequence="4"/>
+    <menuitem id="menu_salon_config" name="Settings" parent="menu_scidecs_salon_root" sequence="90" groups="group_salon_manager"/>
+    <menuitem id="menu_salon_service" name="Services" parent="menu_salon_config" action="action_salon_service" sequence="1"/>
+    <menuitem id="menu_salon_category" name="Service Categories" parent="menu_salon_config" action="action_salon_service_category" sequence="2"/>
+    <menuitem id="menu_salon_skill" name="Skills" parent="menu_salon_config" action="action_salon_skill" sequence="3"/>
+    <menuitem id="menu_salon_grade" name="Grades" parent="menu_salon_config" action="action_salon_grade" sequence="4"/>
+    <menuitem id="menu_salon_pay_plan" name="Pay Plans" parent="menu_salon_config" action="action_salon_pay_plan" sequence="5"/>
+    <menuitem id="menu_salon_tag" name="Client Tags" parent="menu_salon_config" action="action_salon_tag" sequence="6"/>
+    <menuitem id="menu_salon_branch" name="Branches" parent="menu_salon_config" action="action_salon_branch" sequence="7"/>
+</odoo>
