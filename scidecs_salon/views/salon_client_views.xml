@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_salon_client_list" model="ir.ui.view">
+        <field name="name">salon.client.list</field>
+        <field name="model">salon.client</field>
+        <field name="arch" type="xml">
+<list><field name="name"/><field name="phone"/><field name="email" optional="hide"/><field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/><field name="staff_id" optional="hide"/><field name="last_visit"/><field name="visit_count"/><field name="due_date" decoration-danger="due_date and due_date &lt; current_date"/><field name="credit_total" optional="hide"/><field name="owes" optional="hide" decoration-danger="owes &gt; 0"/><field name="family_id" optional="hide"/><field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="view_salon_client_kanban" model="ir.ui.view">
+        <field name="name">salon.client.kanban</field>
+        <field name="model">salon.client</field>
+        <field name="arch" type="xml">
+<kanban><templates><t t-name="card"><b><field name="name"/></b><div><field name="phone"/></div><field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/></t></templates></kanban>
+        </field>
+    </record>
+    <record id="view_salon_client_form" model="ir.ui.view">
+        <field name="name">salon.client.form</field>
+        <field name="model">salon.client</field>
+        <field name="arch" type="xml">
+<form><field name="is_manager" invisible="1"/>
+    <header>
+        <button name="action_book" string="Book" type="object" class="btn-primary" groups="scidecs_salon.group_salon_reception"/>
+        <button name="action_new_bill" string="New Bill" type="object" groups="scidecs_salon.group_salon_reception"/>
+        <button name="action_topup" string="Add Credit" type="object" groups="scidecs_salon.group_salon_reception"/>
+        <button name="%(action_salon_credit_change)d" string="Change Credit" type="action" context="{'default_client_id': id}" groups="scidecs_salon.group_salon_manager"/>
+        <button name="action_whatsapp" string="WhatsApp" type="object" invisible="not phone"/>
+    </header>
+    <div class="alert alert-danger mb-0" role="alert" invisible="not allergies">Allergies: <field name="allergies" readonly="1" nolabel="1" class="oe_inline"/></div>
+    <div class="alert alert-warning mb-0" role="status" invisible="not duplicate_count">Another client has this phone number. <button name="action_view_duplicates" string="Show" type="object" class="btn-link p-0"/></div>
+    <sheet>
+    <field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="active" invisible="1"/><field name="duplicate_count" invisible="1"/>
+    <div class="oe_button_box" name="button_box">
+        <button name="action_view_visits" type="object" class="oe_stat_button"><field name="visit_count" widget="statinfo" string="Visits"/></button>
+        <button name="action_view_bills" type="object" class="oe_stat_button" groups="scidecs_salon.group_salon_reception"><div class="o_stat_info"><span class="o_stat_value"><field name="spent" widget="monetary"/></span><span class="o_stat_text">Spent</span></div></button>
+        <button name="action_view_credit" type="object" class="oe_stat_button" groups="scidecs_salon.group_salon_reception"><div class="o_stat_info"><span class="o_stat_value"><field name="credit_total" widget="monetary"/></span><span class="o_stat_text">Credit</span></div></button>
+    </div>
+    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+    <div class="oe_title"><h1><field name="name" placeholder="Name"/></h1><field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" placeholder="Tags"/></div>
+    <group>
+        <group><field name="phone" widget="phone" placeholder="With country code"/><field name="email" widget="email"/><field name="gender"/><field name="birthday"/><field name="anniversary"/><field name="marketing_ok"/></group>
+        <group><field name="branch_id"/><field name="staff_id"/><field name="prefer_gender"/><field name="family_id"/><field name="membership_id" options="{'no_create': True}" invisible="not membership_id"/><field name="source"/><field name="referred_by_id" invisible="source != 'referral' and not referred_by_id"/><field name="company_id" groups="base.group_multi_company"/></group>
+    </group>
+    <notebook>
+        <page string="Care" name="care"><group><field name="allergies"/><field name="health_notes"/><field name="hair_notes"/><field name="preferences"/></group></page>
+        <page string="Formulas" name="formulas"><field name="formula_ids"><list editable="top"><field name="date"/><field name="service_id" options="{'no_create': True}"/><field name="formula"/><field name="result"/><field name="staff_id" options="{'no_create': True}"/></list></field></page>
+        <page string="Patch Tests" name="patch"><field name="patch_ids"><list editable="top"><field name="date"/><field name="category_id" options="{'no_create': True}"/><field name="product"/><field name="result"/><field name="staff_id" options="{'no_create': True}"/></list></field></page>
+        <page string="Packages and Memberships" name="packages">
+            <field name="package_ids" readonly="1"><list><field name="name"/><field name="date"/><field name="expiry"/><field name="sessions"/><field name="left"/><field name="state" widget="badge"/></list></field>
+            <field name="membership_ids" readonly="1"><list><field name="plan_id"/><field name="date_from"/><field name="date_to"/><field name="state" widget="badge"/></list></field></page>
+        <page string="Money" name="money" groups="scidecs_salon.group_salon_reception"><group><group><field name="credit_paid"/><field name="credit_bonus"/></group><group><field name="owes"/><field name="pay_later_limit" readonly="not is_manager"/><field name="is_manager" invisible="1"/></group></group></page>
+        <page string="History" name="history"><group><group><field name="first_visit"/><field name="last_visit"/></group><group><field name="due_date"/><field name="no_show_count"/></group></group></page>
+    </notebook>
+    </sheet><chatter/></form>
+        </field>
+    </record>
+    <record id="view_salon_client_search" model="ir.ui.view">
+        <field name="name">salon.client.search</field>
+        <field name="model">salon.client</field>
+        <field name="arch" type="xml">
+<search><field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('phone', 'ilike', self), ('email', 'ilike', self)]"/><field name="tag_ids"/><field name="family_id"/><field name="staff_id"/>
+    <filter name="due" string="Due Again" domain="[('due_date', '&lt;=', context_today().strftime('%Y-%m-%d'))]"/>
+    <filter name="lapsed" string="Not Seen for 90 Days" domain="[('last_visit', '&lt;', (context_today() - datetime.timedelta(days=90)).strftime('%Y-%m-%d'))]"/>
+    <filter name="new" string="No Visit Yet" domain="[('visit_count', '=', 0)]"/>
+    <filter name="no_show" string="Did Not Come Before" domain="[('no_show_count', '&gt;', 0)]"/>
+    <separator/><filter name="messages" string="Agreed to Messages" domain="[('marketing_ok', '=', True)]"/>
+    <separator/><filter name="archived" string="Archived" domain="[('active', '=', False)]"/><group><filter name="by_staff" string="Preferred Person" context="{'group_by': 'staff_id'}"/><filter name="by_source" string="Found Us Through" context="{'group_by': 'source'}"/><filter name="by_branch" string="Branch" context="{'group_by': 'branch_id'}"/></group></search>
+        </field>
+    </record>
+    <record id="action_salon_client" model="ir.actions.act_window">
+        <field name="name">Clients</field><field name="res_model">salon.client</field><field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your first client</p><p>Visits, formulas, allergies, credit and packages are kept together here.</p></field>
+    </record>
+    <record id="action_salon_client_due" model="ir.actions.act_window">
+        <field name="name">Due Again</field><field name="res_model">salon.client</field><field name="view_mode">list,form</field>
+        <field name="domain">[('due_date', '!=', False)]</field>
+        <field name="context">{'search_default_due': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nobody is due</p><p>Set Due Again After on a service, and clients appear here when it is time for the next visit.</p></field>
+    </record>
+    <record id="view_salon_family_list" model="ir.ui.view">
+        <field name="name">salon.family.list</field>
+        <field name="model">salon.family</field>
+        <field name="arch" type="xml">
+<list><field name="name"/><field name="kind"/><field name="payer_id"/><field name="member_ids" widget="many2many_tags"/><field name="discount"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+    <record id="view_salon_family_form" model="ir.ui.view">
+        <field name="name">salon.family.form</field>
+        <field name="model">salon.family</field>
+        <field name="arch" type="xml">
+<form><sheet><field name="company_id" invisible="1"/>
+    <div class="oe_title"><h1><field name="name" placeholder="Family or group name"/></h1></div>
+    <group><group><field name="kind"/><field name="payer_id"/><field name="discount"/></group><group><field name="share_credit"/><field name="share_packages"/><field name="share_membership"/></group></group>
+    <p class="text-muted" invisible="kind != 'corporate'">Bills of the members are made out to the payer.</p>
+    <field name="member_ids" widget="many2many" domain="[('company_id', '=', company_id), ('family_id', '=', False)]"><list><field name="name"/><field name="phone"/><field name="last_visit"/></list></field>
+</sheet></form>
+        </field>
+    </record>
+    <record id="action_salon_family" model="ir.actions.act_window">
+        <field name="name">Families and Groups</field><field name="res_model">salon.family</field><field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a family, a group of friends or a company</p><p>One person can pay, and credit, packages and discounts can be shared.</p></field>
+    </record>
+</odoo>

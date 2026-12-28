@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_salon_booking" model="ir.sequence">
+        <field name="name">Salon Booking</field>
+        <field name="code">salon.booking</field>
+        <field name="prefix">BK</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_salon_bill" model="ir.sequence">
+        <field name="name">Salon Bill</field>
+        <field name="code">salon.bill</field>
+        <field name="prefix">SB</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="product_fee" model="product.product">
+        <field name="name">No-show or Late Cancellation Fee</field>
+        <field name="type">service</field>
+        <field name="list_price">0</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="product_tip" model="product.product">
+        <field name="name">Tip</field>
+        <field name="type">service</field>
+        <field name="list_price">0</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="cron_salon_remind" model="ir.cron">
+        <field name="name">Salon: email reminders for tomorrow's bookings</field>
+        <field name="model_id" ref="model_salon_booking"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_remind()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="mail_reminder" model="mail.template">
+        <field name="name">Salon: Booking Reminder</field>
+        <field name="model_id" ref="model_salon_booking"/>
+        <field name="subject">Your booking at {{ object.branch_id.name }}, {{ object._when() }}</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_to">{{ object.client_id.email }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.client_id.name"/>,</p>
+    <p>This is a reminder of your booking at <t t-out="object.branch_id.name"/> on <b t-out="object._when()"/>:</p>
+    <ul><li t-foreach="object.line_ids" t-as="line"><t t-out="line.service_id.name"/><t t-if="line.staff_id"> with <t t-out="line.staff_id.name"/></t></li></ul>
+    <p>If you need another time, please call us<t t-if="object.branch_id.phone"> on <t t-out="object.branch_id.phone"/></t>.</p>
+</div>
+        </field>
+    </record>
+</odoo>
