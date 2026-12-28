@@ -11,7 +11,7 @@ class SalonOffer(models.Model):
     """A price reduction with its conditions. Offers without a code apply by themselves; the best one wins."""
     _name = "salon.offer"
     _description = "Offer"
-    _inherit = ["mail.thread"]
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "sequence, name"
     _check_company_auto = True
 

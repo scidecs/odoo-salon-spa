@@ -38,7 +38,7 @@ class SalonStaff(models.Model):
     """A stylist, therapist or other team member who can be booked and paid."""
     _name = "salon.staff"
     _description = "Stylist or Therapist"
-    _inherit = ["mail.thread", "image.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "image.mixin"]
     _order = "sequence, name"
     _check_company_auto = True
 

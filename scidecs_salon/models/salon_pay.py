@@ -275,7 +275,7 @@ class SalonStatement(models.Model):
     """What someone earned in a period: salary, commission, steps, targets, tips, less rent."""
     _name = "salon.pay.statement"
     _description = "Pay Statement"
-    _inherit = ["mail.thread"]
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "date_from desc, staff_id"
     _check_company_auto = True
 
