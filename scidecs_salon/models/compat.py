@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Small shims so one code base installs on Odoo 17, 18, 19 and 20."""
-from odoo import models, release
+from odoo import fields, models, release
 
 ODOO_MAJOR = int(str(release.version_info[0]).split("~")[-1].split(".")[0])
 
@@ -98,3 +98,9 @@ def is_stocked(product):
 def move_uom_field(env):
     """``product_uom`` on stock.move was renamed ``uom_id`` in Odoo 20."""
     return "product_uom" if "product_uom" in env["stock.move"]._fields else "uom_id"
+
+
+def today(records):
+    """The day at the salon, whatever the time zone of the user or of a scheduled action."""
+    branch = records.env["salon.branch"].sudo().search([("company_id", "=", records.env.company.id)], limit=1)
+    return branch._today() if branch else fields.Date.context_today(records)

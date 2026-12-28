@@ -78,14 +78,14 @@ class SalonCredit(models.Model):
 
     @api.depends("left", "expiry")
     def _compute_state(self):
-        today = fields.Date.context_today(self)
+        today = compat.today(self)
         for lot in self:
             lot.state = "used" if lot.left <= 0 else "expired" if lot.expiry and lot.expiry < today else "open"
 
     @api.model
     def _search_state(self, operator, value):
         values = {value} if isinstance(value, (str, bool)) else set(value)
-        today = fields.Date.context_today(self)
+        today = compat.today(self)
         domains = {"used": [("left", "<=", 0)], "expired": ["&", ("left", ">", 0), ("expiry", "<", today)],
                    "open": ["&", ("left", ">", 0), "|", ("expiry", "=", False), ("expiry", ">=", today)]}
         fits = [d for key, d in domains.items() if (key in values) == (operator in ("=", "in"))]
@@ -235,7 +235,7 @@ class SalonGiftCard(models.Model):
     recipient = fields.Char(string="For")
     message = fields.Char()
     amount = fields.Monetary(required=True, readonly=True)
-    date = fields.Date(required=True, readonly=True, default=fields.Date.context_today)
+    date = fields.Date(required=True, readonly=True, default=lambda self: compat.today(self))
     state = fields.Selection([("active", "Not Used Yet"), ("claimed", "Used")], string="Status", default="active", required=True, readonly=True)
     client_id = fields.Many2one("salon.client", string="Used By", readonly=True, check_company=True)
     claimed_on = fields.Date(readonly=True)

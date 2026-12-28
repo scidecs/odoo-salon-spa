@@ -5,6 +5,7 @@ from urllib.parse import quote
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from . import compat
 from .salon_staff import GENDERS
 
 
@@ -288,7 +289,7 @@ class SalonFormula(models.Model):
 
     client_id = fields.Many2one("salon.client", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="client_id.company_id", store=True, index=True)
-    date = fields.Date(required=True, default=fields.Date.context_today)
+    date = fields.Date(required=True, default=lambda self: compat.today(self))
     service_id = fields.Many2one("salon.service", ondelete="set null")
     staff_id = fields.Many2one("salon.staff", ondelete="set null")
     formula = fields.Text(required=True, help="For example: 6.3 with 7.1, 1:1, 20 vol, 35 minutes.")
@@ -302,7 +303,7 @@ class SalonPatchTest(models.Model):
 
     client_id = fields.Many2one("salon.client", required=True, ondelete="cascade", index=True)
     company_id = fields.Many2one(related="client_id.company_id", store=True, index=True)
-    date = fields.Date(required=True, default=fields.Date.context_today)
+    date = fields.Date(required=True, default=lambda self: compat.today(self))
     category_id = fields.Many2one("salon.service.category", string="For", help="Empty: all services.")
     product = fields.Char(string="Product Tested")
     result = fields.Selection([("ok", "No Reaction"), ("reaction", "Reaction")], required=True, default="ok")

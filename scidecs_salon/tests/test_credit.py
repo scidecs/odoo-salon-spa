@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
-from datetime import timedelta
+from datetime import datetime, time, timedelta
+from unittest.mock import patch
 
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 
+from ..models import compat
 from .common import SalonCommon
 
 
@@ -19,6 +21,14 @@ class TestCredit(SalonCommon):
         self.assertEqual(self.receivable(self.client), -5000)  # an advance in accounting, only for the money received
         with self.later(31):
             self.assertEqual((self.client.credit_paid, self.client.credit_bonus), (5000, 0))
+
+    def test_day_is_the_salons_day(self):
+        """20:00 UTC is already the next day in India, also for users and scheduled actions without a time zone."""
+        self.desk.tz = False
+        client = self.client.with_user(self.desk).with_context(tz=False)
+        late = datetime.combine(self.branch._today() + timedelta(days=5), time(20))
+        with patch.object(type(self.branch), "_now", lambda branch: late):
+            self.assertEqual(compat.today(client), late.date() + timedelta(days=1))
 
     def test_credit_pays_part_of_a_bill(self):
         self.topup(5000)

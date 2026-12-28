@@ -102,7 +102,7 @@ class SalonClientPackage(models.Model):
 
     @api.depends("left", "expiry", "cancelled")
     def _compute_state(self):
-        today = fields.Date.context_today(self)
+        today = compat.today(self)
         for rec in self:
             rec.state = ("cancelled" if rec.cancelled else "used" if not rec.left
                          else "expired" if rec.expiry and rec.expiry < today else "active")
@@ -192,7 +192,7 @@ class SalonMembership(models.Model):
 
     @api.depends("date_from", "date_to", "cancelled")
     def _compute_state(self):
-        today = fields.Date.context_today(self)
+        today = compat.today(self)
         for rec in self:
             rec.state = ("cancelled" if rec.cancelled else "next" if rec.date_from and rec.date_from > today
                          else "ended" if rec.date_to and rec.date_to < today else "active")

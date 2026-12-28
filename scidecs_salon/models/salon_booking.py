@@ -652,8 +652,8 @@ class SalonWaiting(models.Model):
     company_id = fields.Many2one(related="branch_id.company_id", store=True, index=True)
     service_ids = fields.Many2many("salon.service", string="Services", required=True, check_company=True)
     staff_id = fields.Many2one("salon.staff", string="Only With", check_company=True)
-    date_from = fields.Date(string="From", required=True, default=fields.Date.context_today)
-    date_to = fields.Date(string="Until", required=True, default=fields.Date.context_today)
+    date_from = fields.Date(string="From", required=True, default=lambda self: compat.today(self))
+    date_to = fields.Date(string="Until", required=True, default=lambda self: compat.today(self))
     note = fields.Char()
     state = fields.Selection([("waiting", "Waiting"), ("booked", "Booked"), ("dropped", "Dropped")], string="Status", default="waiting", required=True)
 
