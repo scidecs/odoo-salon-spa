@@ -11,7 +11,7 @@
         <field name="name">salon.bill.form</field>
         <field name="model">salon.bill</field>
         <field name="arch" type="xml">
-<form>
+<form><field name="invoice_id" invisible="1"/>
     <header>
         <button name="action_pay" string="Take Payment" type="object" class="btn-primary" invisible="state == 'cancelled' or not id or balance &lt;= 0"/>
         <button name="action_finish" string="Finish" type="object" class="btn-primary" invisible="state != 'draft' or not id or not line_ids or balance &gt; 0"/>

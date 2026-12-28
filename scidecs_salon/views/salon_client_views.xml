@@ -18,7 +18,7 @@
         <field name="name">salon.client.form</field>
         <field name="model">salon.client</field>
         <field name="arch" type="xml">
-<form>
+<form><field name="is_manager" invisible="1"/>
     <header>
         <button name="action_book" string="Book" type="object" class="btn-primary" groups="scidecs_salon.group_salon_reception"/>
         <button name="action_new_bill" string="New Bill" type="object" groups="scidecs_salon.group_salon_reception"/>

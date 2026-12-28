@@ -90,7 +90,7 @@
         <field name="name">salon.pay.statement.form</field>
         <field name="model">salon.pay.statement</field>
         <field name="arch" type="xml">
-<form><header>
+<form><field name="move_id" invisible="1"/><header>
         <button name="action_calculate" string="Calculate" type="object" class="btn-primary" invisible="state != 'draft'" groups="scidecs_salon.group_salon_manager"/>
         <button name="action_confirm" string="Confirm" type="object" invisible="state != 'draft' or not line_ids" groups="scidecs_salon.group_salon_manager"/>
         <button name="action_pay" string="Pay" type="object" class="btn-primary" invisible="state != 'confirmed'" groups="scidecs_salon.group_salon_manager"/>
