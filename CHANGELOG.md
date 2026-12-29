@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (December 2026)
+
+- New app icon: a lotus, for salon and spa. Nothing else changed.
+
 ## 1.0.0 (December 2026)
 
 First release for Odoo 17, 18, 19 and 20.
