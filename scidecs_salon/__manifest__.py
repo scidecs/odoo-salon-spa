@@ -8,7 +8,7 @@ Salon & Spa Manager
 Bookings, packages, client credit, offers and staff commission for salons and spas. Free, for Odoo 17, 18, 19 and 20,
 Community and Enterprise.
 """,
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Services",
     "author": "Scidecs",
     "maintainer": "Scidecs",
