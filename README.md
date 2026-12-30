@@ -71,10 +71,12 @@ The user *Administrator* gets the role *Salon Manager*; give roles to others in 
 
 ## Usage reporting and update alerts
 
-After an install or upgrade from Apps, an administrator is asked once for an email or phone number for update alerts and
-set-up help. *Skip* sends no contact details and is not asked again.
+The app sends nothing until an administrator allows it. After an install or upgrade from Apps, an administrator is asked once:
+*Allow* or *No thanks*. Leaving the page counts as no. The answer can be changed in *Salon & Spa > Updates & Alerts*.
 
-The app checks once a day for updates and critical fixes and shows them in *Salon & Spa > Updates & Alerts*. The daily report
-contains an install ID, the Odoo address, company names and country, Odoo and app versions, user counts, record counts for this
-app and an alert contact if you entered one. Never clients, health notes, bookings, staff, prices or amounts.
-Turn it off on the same screen. Each administrator gets one to-do per new version, removed after the upgrade.
+If allowed, the app sends Scidecs a short report once a day and shows new versions and critical fixes on that screen. The report contains
+an install ID, the Odoo address, company names and country, Odoo and app versions, user counts, record counts for this app and an alert contact if you entered one.
+Never clients, health notes, bookings, staff, prices or amounts. Scidecs may look up public information about your company to understand who uses its apps.
+Privacy policy: https://www.scidecs.com/privacy
+
+Each administrator gets one to-do per new version, removed after the upgrade.
